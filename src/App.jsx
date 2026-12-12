@@ -140,19 +140,16 @@ const workOrderContent = {
 
 const merchantContent = {
   zh: { sections: [
-    { id: 'merchant-users', index: '1.1', title: '用户管理', image: 'merchant-zh-users.png' },
-    { id: 'merchant-create', index: '1.2', title: '新建用户', image: 'merchant-zh-create.png' },
-    { id: 'merchant-edit', index: '1.3', title: '编辑或删除用户', image: 'merchant-zh-edit.png' },
+    { id: 'merchant-create', index: '1.1', title: '新建用户', images: ['merchant-zh-users.png', 'merchant-zh-create.png'] },
+    { id: 'merchant-edit', index: '1.2', title: '编辑或删除用户', images: ['merchant-zh-edit.png'] },
   ] },
   en: { sections: [
-    { id: 'merchant-users', index: '1.1', title: 'User Management', image: 'merchant-en-users.png' },
-    { id: 'merchant-create', index: '1.2', title: 'Create User', image: 'merchant-en-create.png' },
-    { id: 'merchant-edit', index: '1.3', title: 'Edit or Delete User', image: 'merchant-en-edit.png' },
+    { id: 'merchant-create', index: '1.1', title: 'Create User', images: ['merchant-en-users.png', 'merchant-en-create.png'] },
+    { id: 'merchant-edit', index: '1.2', title: 'Edit or Delete User', images: ['merchant-en-edit.png'] },
   ] },
   es: { sections: [
-    { id: 'merchant-users', index: '1.1', title: 'Gestión de usuarios', image: 'merchant-es-users.png' },
-    { id: 'merchant-create', index: '1.2', title: 'Crear usuario', image: 'merchant-es-create.png' },
-    { id: 'merchant-edit', index: '1.3', title: 'Editar o eliminar usuario', image: 'merchant-es-edit.png' },
+    { id: 'merchant-create', index: '1.1', title: 'Crear usuario', images: ['merchant-es-users.png', 'merchant-es-create.png'] },
+    { id: 'merchant-edit', index: '1.2', title: 'Editar o eliminar usuario', images: ['merchant-es-edit.png'] },
   ] },
 }
 
@@ -308,7 +305,11 @@ function TicketsChapter({ language, ui }) {
 }
 
 function MerchantChapter({ language, ui }) {
-  return <>{merchantContent[language].sections.map((section, index) => <section className={`guide-section anchor-section ${index === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><Screenshot src={`/guides/${section.image}`} alt={section.title} number={`0${index + 1}`} ui={ui}/></section>)}</>
+  const sections = merchantContent[language].sections
+  return <>{sections.map((section, sectionIndex) => {
+    const numberOffset = sections.slice(0, sectionIndex).reduce((total, item) => total + item.images.length, 0)
+    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${numberOffset + imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
+  })}</>
 }
 
 function ChapterContent({ id, language, ui }) {
