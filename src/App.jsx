@@ -154,15 +154,33 @@ const merchantContent = {
 }
 
 const laborContent = {
-  zh: { sections: [
-    { id: 'labor-hours', index: '1.1', title: '工时填报', images: ['labor-zh-entry.png', 'labor-zh-form.png'] },
-  ] },
-  en: { sections: [
-    { id: 'labor-hours', index: '1.1', title: 'Work Hours Entry', images: ['labor-en-entry.png', 'labor-en-form.png'] },
-  ] },
-  es: { sections: [
-    { id: 'labor-hours', index: '1.1', title: 'Registro de horas', images: ['labor-es-entry.png', 'labor-es-form.png'] },
-  ] },
+  zh: {
+    quotation: { badge: '暂停', notice: '报价管理功能暂时关闭，开启时间另行通知！' },
+    hours: { id: 'labor-hours', index: '2.1', title: '工时填报', images: ['labor-zh-entry.png', 'labor-zh-form.png'] },
+  },
+  en: {
+    quotation: { badge: 'Paused', notice: 'The quotation management function is temporarily closed. The opening time will be announced separately.' },
+    hours: { id: 'labor-hours', index: '2.1', title: 'Work Hours Entry', images: ['labor-en-entry.png', 'labor-en-form.png'] },
+  },
+  es: {
+    quotation: { badge: 'Pausado', notice: 'La función de gestión de presupuestos está temporalmente desactivada. El horario de reapertura se anunciará próximamente.' },
+    hours: { id: 'labor-hours', index: '2.1', title: 'Registro de horas', images: ['labor-es-entry.png', 'labor-es-form.png'] },
+  },
+}
+
+const laborChapterSets = {
+  zh: [
+    { id: 'labor-quotation', number: '01', title: '报价管理', status: '暂停' },
+    { id: 'labor-management', number: '02', title: '劳务管理', subitems: [{ id: 'labor-hours', label: '2.1　工时填报' }] },
+  ],
+  en: [
+    { id: 'labor-quotation', number: '01', title: 'Quotation Management', status: 'Paused' },
+    { id: 'labor-management', number: '02', title: 'Labor Management', subitems: [{ id: 'labor-hours', label: '2.1　Work Hours Entry' }] },
+  ],
+  es: [
+    { id: 'labor-quotation', number: '01', title: 'Cotizaciones', status: 'Pausado' },
+    { id: 'labor-management', number: '02', title: 'Gestión laboral', subitems: [{ id: 'labor-hours', label: '2.1　Registro de horas' }] },
+  ],
 }
 
 function Icon({ name, size = 20 }) {
@@ -202,7 +220,7 @@ function Topbar({ activeModule, setActiveModule, language, onLanguageChange, ui,
   </header>
 }
 
-function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setActiveId, setActiveSectionId, chapters, moduleSections, ui }) {
+function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setActiveId, setActiveSectionId, navigationChapters, moduleSections, ui }) {
   function selectChapter(id) {
     setActiveId(id)
     setActiveSectionId(null)
@@ -230,7 +248,7 @@ function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setAc
       <button className="sidebar__close" onClick={onClose} aria-label={ui.closeMenu}><Icon name="close"/></button>
       <p className="nav-label">{ui.navLabel}</p>
       <nav className="chapter-list" aria-label={ui.navAria}>
-        {activeModule === 'delivery' ? chapters.map((chapter) => <div key={chapter.id}>
+        {navigationChapters ? navigationChapters.map((chapter) => <div key={chapter.id}>
           <button className={`chapter-item ${activeId === chapter.id && !activeSectionId ? 'chapter-item--active' : ''}`} onClick={() => selectChapter(chapter.id)}>
             <span>{chapter.number}</span><strong>{chapter.title}</strong>{chapter.status && <em>{chapter.status}</em>}
           </button>
@@ -325,7 +343,13 @@ function MerchantChapter({ language, ui }) {
 }
 
 function LaborChapter({ language, ui }) {
-  return <>{laborContent[language].sections.map((section, sectionIndex) => <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>)}</>
+  const section = laborContent[language].hours
+  return <section className="guide-section guide-section--first anchor-section" id={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
+}
+
+function LaborQuotationChapter({ language }) {
+  const quotation = laborContent[language].quotation
+  return <section className="guide-section guide-section--first"><div className="status-notice"><span>{quotation.badge}</span><strong>{quotation.notice}</strong></div></section>
 }
 
 function ChapterContent({ id, language, ui }) {
@@ -347,10 +371,12 @@ export default function App() {
   const [language, setLanguage] = useState('zh')
   const ui = uiCopy[language]
   const chapters = chapterSets[language]
+  const laborChapters = laborChapterSets[language]
   const merchantSections = merchantContent[language].sections
-  const laborSections = laborContent[language].sections
-  const moduleSections = activeModule === 'merchant' ? merchantSections : activeModule === 'labor' ? laborSections : []
+  const navigationChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborChapters : null
+  const moduleSections = activeModule === 'merchant' ? merchantSections : []
   const activeChapter = chapters.find((chapter) => chapter.id === activeId) ?? chapters[0]
+  const activeLaborChapter = laborChapters.find((chapter) => chapter.id === activeId) ?? laborChapters[0]
   const moduleChapter = { number: '01', title: ui.modules[activeModule] }
 
   useEffect(() => {
@@ -358,8 +384,8 @@ export default function App() {
   }, [language])
 
   useEffect(() => {
-    const sectionIds = activeModule === 'delivery'
-      ? chapters.find((chapter) => chapter.id === activeId)?.subitems?.map((item) => item.id) ?? []
+    const sectionIds = navigationChapters
+      ? navigationChapters.find((chapter) => chapter.id === activeId)?.subitems?.map((item) => item.id) ?? []
       : moduleSections.map((section) => section.id)
     if (!sectionIds.length) return undefined
 
@@ -381,7 +407,7 @@ export default function App() {
       window.removeEventListener('scroll', syncActiveSection)
       window.removeEventListener('resize', syncActiveSection)
     }
-  }, [activeId, activeModule, chapters, moduleSections])
+  }, [activeId, moduleSections, navigationChapters])
 
   function changeLanguage(nextLanguage) {
     setLanguage(nextLanguage)
@@ -393,9 +419,13 @@ export default function App() {
 
   function changeModule(nextModule) {
     setActiveModule(nextModule)
+    if (nextModule === 'labor') setActiveId('labor-quotation')
+    if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  return <div className="app-shell"><Topbar activeModule={activeModule} setActiveModule={changeModule} language={language} onLanguageChange={changeLanguage} ui={ui} onOpenMenu={() => setSidebarOpen(true)}/><Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} activeModule={activeModule} activeId={activeId} activeSectionId={activeSectionId} setActiveId={setActiveId} setActiveSectionId={setActiveSectionId} chapters={chapters} moduleSections={moduleSections} ui={ui}/><main className="main-content" id="main-content"><div className="content-wrap"><PageHeading chapter={activeModule === 'delivery' ? activeChapter : moduleChapter} ui={ui}/>{activeModule === 'delivery' && <ChapterContent id={activeId} language={language} ui={ui}/>} {activeModule === 'labor' && <LaborChapter language={language} ui={ui}/>} {activeModule === 'merchant' && <MerchantChapter language={language} ui={ui}/>}</div></main></div>
+  const displayedChapter = activeModule === 'delivery' ? activeChapter : activeModule === 'labor' ? activeLaborChapter : moduleChapter
+
+  return <div className="app-shell"><Topbar activeModule={activeModule} setActiveModule={changeModule} language={language} onLanguageChange={changeLanguage} ui={ui} onOpenMenu={() => setSidebarOpen(true)}/><Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} activeModule={activeModule} activeId={activeId} activeSectionId={activeSectionId} setActiveId={setActiveId} setActiveSectionId={setActiveSectionId} navigationChapters={navigationChapters} moduleSections={moduleSections} ui={ui}/><main className="main-content" id="main-content"><div className="content-wrap"><PageHeading chapter={displayedChapter} ui={ui}/>{activeModule === 'delivery' && <ChapterContent id={activeId} language={language} ui={ui}/>} {activeModule === 'labor' && activeId === 'labor-quotation' && <LaborQuotationChapter language={language}/>} {activeModule === 'labor' && activeId === 'labor-management' && <LaborChapter language={language} ui={ui}/>} {activeModule === 'merchant' && <MerchantChapter language={language} ui={ui}/>}</div></main></div>
 }
