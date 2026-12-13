@@ -195,6 +195,7 @@ function Icon({ name, size = 20 }) {
     menu: <path d="M4 7h16M4 12h16M4 17h16"/>,
     close: <path d="m6 6 12 12M18 6 6 18"/>,
     chevron: <path d="m7 10 5 5 5-5"/>,
+    modules: <><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></>,
     languageMark: <><path d="M4 4.5h8.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-3.5 2v-2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/><path d="M6 8h5M8.5 6.5V8M6.5 12c1.7-.7 2.8-2 3.5-4"/><path d="M13.5 10H20a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1l-2.5 1.5V20h-3a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2Z"/><path d="m14 17 2-4 2 4M15 15.5h2"/></>,
     split: <><path d="M6 3v5a4 4 0 0 0 4 4h8"/><path d="M10 12a4 4 0 0 0-4 4v5"/><path d="m15 9 3 3-3 3"/></>,
     route: <><circle cx="5" cy="18" r="2"/><circle cx="18" cy="5" r="2"/><path d="M7 18h3a3 3 0 0 0 3-3V9a4 4 0 0 1 4-4"/></>,
@@ -206,18 +207,32 @@ function Icon({ name, size = 20 }) {
 
 function Topbar({ activeModule, setActiveModule, language, onLanguageChange, ui, onOpenMenu }) {
   const [languageOpen, setLanguageOpen] = useState(false)
+  const [moduleOpen, setModuleOpen] = useState(false)
   const currentLanguage = languageOptions.find((item) => item.id === language)
+  const modules = Object.entries(ui.modules)
+  const activeModuleIndex = modules.findIndex(([id]) => id === activeModule)
   return <header className="topbar">
     <div className="topbar__brand">
       <button className="menu-button" onClick={onOpenMenu} aria-label={ui.openMenu}><Icon name="menu"/></button>
       <span className="logo-mark">YW</span>
       <span><strong>Supplier Portal</strong><small>{ui.guide}</small></span>
     </div>
-    <div className="mode-switch" aria-label={ui.navAria}>
-      {Object.entries(ui.modules).map(([id, label]) => <button key={id} className={activeModule === id ? 'is-active' : ''} onClick={() => setActiveModule(id)}>{label}</button>)}
+    <div className="mode-switch" aria-label={ui.navAria} style={{ '--active-index': activeModuleIndex }}>
+      <span className="mode-switch__indicator" aria-hidden="true"/>
+      {modules.map(([id, label]) => <button key={id} className={activeModule === id ? 'is-active' : ''} onClick={() => setActiveModule(id)}>{label}</button>)}
+    </div>
+    <div className="mobile-module-picker">
+      <button className="mobile-module-button" aria-haspopup="menu" aria-expanded={moduleOpen} onClick={() => { setLanguageOpen(false); setModuleOpen((value) => !value) }}>
+        <span className="mobile-module-button__mark"><Icon name="modules" size={18}/></span>
+        <span>{ui.modules[activeModule]}</span>
+        <Icon name="chevron" size={15}/>
+      </button>
+      {moduleOpen && <div className="mobile-module-menu" role="menu">
+        {modules.map(([id, label]) => <button key={id} role="menuitemradio" aria-checked={activeModule === id} className={activeModule === id ? 'is-active' : ''} onClick={() => { setActiveModule(id); setModuleOpen(false) }}><span>{label}</span>{activeModule === id && <strong>✓</strong>}</button>)}
+      </div>}
     </div>
     <div className="language-picker">
-      <button className="language-button" aria-haspopup="menu" aria-expanded={languageOpen} aria-label={`${ui.currentLanguage}：${currentLanguage.label}`} onClick={() => setLanguageOpen((value) => !value)}>
+      <button className="language-button" aria-haspopup="menu" aria-expanded={languageOpen} aria-label={`${ui.currentLanguage}：${currentLanguage.label}`} onClick={() => { setModuleOpen(false); setLanguageOpen((value) => !value) }}>
         <span className="custom-language-icon"><Icon name="languageMark" size={22}/></span><span>{currentLanguage.label}</span><Icon name="chevron" size={15}/>
       </button>
       {languageOpen && <div className="language-menu" role="menu">
@@ -429,7 +444,7 @@ export default function App() {
 
   function changeModule(nextModule) {
     setActiveModule(nextModule)
-    if (nextModule === 'labor') setActiveId('labor-quotation')
+    if (nextModule === 'labor') setActiveId('labor-management')
     if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
