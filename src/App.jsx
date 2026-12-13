@@ -34,7 +34,12 @@ const chapterSets = {
     { id: 'sorting', number: '04', title: '分箱管理', subitems: [
       { id: 'sorting-archive', label: '4.1　分箱档案' },
       { id: 'sorting-split', label: '4.1.1　拆分', nested: true, featured: true, icon: 'split' },
+      { id: 'sorting-split-point', label: '4.1.1.1　按点拆分', deep: true },
+      { id: 'sorting-split-map', label: '4.1.1.2　按地图拆分', deep: true },
       { id: 'sorting-route', label: '4.1.2　路线规划', nested: true, featured: true, icon: 'route' },
+      { id: 'sorting-route-direction', label: '4.1.2.1　更改起始结束方位', deep: true },
+      { id: 'sorting-route-order', label: '4.1.2.2　按区块顺序派送', deep: true },
+      { id: 'sorting-route-save', label: '4.1.2.3　保存方案', deep: true },
       { id: 'sorting-statistics', label: '4.2　子分箱配送统计' },
     ] },
     { id: 'drivers', number: '05', title: '司机管理', subitems: [
@@ -253,7 +258,7 @@ function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setAc
             <span>{chapter.number}</span><strong>{chapter.title}</strong>{chapter.status && <em>{chapter.status}</em>}
           </button>
           {chapter.subitems && <div className="chapter-subitems">
-            {chapter.subitems.map((item) => <button className={`${item.nested ? 'is-nested ' : ''}${item.featured ? 'is-featured ' : ''}${activeSectionId === item.id ? 'is-active' : ''}`} aria-current={activeSectionId === item.id ? 'location' : undefined} key={item.id} onClick={() => selectSection(chapter.id, item.id)}>{item.icon && <span className="chapter-subitem__icon"><Icon name={item.icon} size={16}/></span>}<span>{item.label}</span></button>)}
+            {chapter.subitems.map((item) => <button className={`${item.nested ? 'is-nested ' : ''}${item.deep ? 'is-deep ' : ''}${item.featured ? 'is-featured ' : ''}${activeSectionId === item.id ? 'is-active' : ''}`} aria-current={activeSectionId === item.id ? 'location' : undefined} key={item.id} onClick={() => selectSection(chapter.id, item.id)}>{item.icon && <span className="chapter-subitem__icon"><Icon name={item.icon} size={16}/></span>}<span>{item.label}</span></button>)}
           </div>}
         </div>) : <div>
           <button className={`chapter-item ${!activeSectionId ? 'chapter-item--active' : ''}`} onClick={selectModule}><span>01</span><strong>{ui.modules[activeModule]}</strong></button>
@@ -302,14 +307,14 @@ function SortingChapter({ ui }) {
       <SubsectionHeading index="4.1">分箱档案</SubsectionHeading>
       <div id="sorting-split" className="task-section anchor-section">
         <SubsectionHeading index="4.1.1">拆分</SubsectionHeading>
-        <div className="video-tutorial"><h3>按点拆分</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="按点拆分操作视频"><source src="/guides/split-by-point.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial"><h3>按地图拆分</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="按地图拆分操作视频"><source src="/guides/split-tutorial.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-split-point"><h3>按点拆分</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="按点拆分操作视频"><source src="/guides/split-by-point.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-split-map"><h3>按地图拆分</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="按地图拆分操作视频"><source src="/guides/split-tutorial.m4v" type="video/mp4"/></video></div></div>
       </div>
       <div id="sorting-route" className="task-section anchor-section">
         <SubsectionHeading index="4.1.2">路线规划</SubsectionHeading>
-        <div className="video-tutorial"><h3>如何更改派送路线的起始结束方位</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何更改派送路线的起始结束方位操作视频"><source src="/guides/route-planning-tutorial.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial"><h3>如何按照想要的区块顺序派送</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何按照想要的区块顺序派送操作视频"><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial"><h3>如何保存方案</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何保存方案操作视频"><source src="/guides/route-planning-save.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-direction"><h3>如何更改派送路线的起始结束方位</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何更改派送路线的起始结束方位操作视频"><source src="/guides/route-planning-tutorial.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-order"><h3>如何按照想要的区块顺序派送</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何按照想要的区块顺序派送操作视频"><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-save"><h3>如何保存方案</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何保存方案操作视频"><source src="/guides/route-planning-save.m4v" type="video/mp4"/></video></div></div>
       </div>
     </section>
     <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">子分箱配送统计</SubsectionHeading><Screenshot src="/guides/sorting-subbox-statistics.png" alt="子分箱配送统计页面" number="01" ui={ui}/></section>

@@ -61,6 +61,7 @@ button { font: inherit; cursor: pointer; }
 .chapter-subitems button { padding: 7px 4px; color: #7b8982; background: transparent; border: 0; text-align: left; font-size: 10px; line-height: 1.45; }
 .chapter-subitems button:hover { color: var(--primary); }
 .chapter-subitems button.is-nested { padding-left: 14px; color: #929d98; font-size: 9px; }
+.chapter-subitems button.is-deep { padding: 6px 4px 6px 25px; color: #84928c; font-size: 8.5px; }
 .chapter-subitems button.is-featured { min-height: 44px; margin: 4px 0; padding: 8px 10px; display: flex; align-items: center; gap: 9px; color: #42668d; background: #e3edf8; border: 1px solid #d0deed; border-radius: 9px; font-size: 10px; font-weight: 700; }
 .chapter-subitems button.is-featured.is-nested { padding-left: 10px; color: #42668d; }
 .chapter-subitems button.is-featured:hover { color: var(--primary-dark); background: #dce9f7; }
