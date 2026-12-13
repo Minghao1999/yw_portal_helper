@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 
 const portalUrl = 'https://supplier.yanwenexpress.com/'
+const mapHelpUrl = 'https://yw-helper.yanwenexpress.com/maphelp.html?lang=zh'
 
 const languageOptions = [
   { id: 'zh', label: '中文', htmlLang: 'zh-CN' },
@@ -40,6 +41,7 @@ const chapterSets = {
       { id: 'sorting-route-direction', label: '更改起始结束方位', deep: true },
       { id: 'sorting-route-order', label: '重新画区块派送', deep: true },
       { id: 'sorting-route-save', label: '保存方案', deep: true },
+      { id: 'sorting-route-fence', label: '围栏具体操作指导', deep: true },
       { id: 'sorting-statistics', label: '4.2　子分箱配送统计' },
     ] },
     { id: 'drivers', number: '05', title: '司机管理', subitems: [
@@ -315,6 +317,7 @@ function SortingChapter({ ui }) {
         <div className="video-tutorial anchor-section" id="sorting-route-direction"><h3>如何更改派送路线的起始结束方位</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何更改派送路线的起始结束方位操作视频"><source src="/guides/route-planning-tutorial.m4v" type="video/mp4"/></video></div></div>
         <div className="video-tutorial anchor-section" id="sorting-route-order"><h3>重新画区块派送</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="重新画区块派送操作视频"><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
         <div className="video-tutorial anchor-section" id="sorting-route-save"><h3>如何保存方案</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何保存方案操作视频"><source src="/guides/route-planning-save.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>围栏具体操作指导</h3><a className="external-guide-card" href={mapHelpUrl} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>在线操作指导</small><strong>打开围栏具体操作指导</strong></span><span className="external-guide-card__action">查看指导<Icon name="external" size={16}/></span></a></div>
       </div>
     </section>
     <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">子分箱配送统计</SubsectionHeading><Screenshot src="/guides/sorting-subbox-statistics.png" alt="子分箱配送统计页面" number="01" ui={ui}/></section>
