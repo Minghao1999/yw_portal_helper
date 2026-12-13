@@ -38,7 +38,7 @@ const chapterSets = {
       { id: 'sorting-split-map', label: '按地图拆分', deep: true },
       { id: 'sorting-route', label: '4.1.2　路线规划', nested: true, featured: true, icon: 'route' },
       { id: 'sorting-route-direction', label: '更改起始结束方位', deep: true },
-      { id: 'sorting-route-order', label: '按区块顺序派送', deep: true },
+      { id: 'sorting-route-order', label: '重新画区块派送', deep: true },
       { id: 'sorting-route-save', label: '保存方案', deep: true },
       { id: 'sorting-statistics', label: '4.2　子分箱配送统计' },
     ] },
@@ -313,7 +313,7 @@ function SortingChapter({ ui }) {
       <div id="sorting-route" className="task-section anchor-section">
         <SubsectionHeading index="4.1.2">路线规划</SubsectionHeading>
         <div className="video-tutorial anchor-section" id="sorting-route-direction"><h3>如何更改派送路线的起始结束方位</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何更改派送路线的起始结束方位操作视频"><source src="/guides/route-planning-tutorial.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial anchor-section" id="sorting-route-order"><h3>如何按照想要的区块顺序派送</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何按照想要的区块顺序派送操作视频"><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-order"><h3>重新画区块派送</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="重新画区块派送操作视频"><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
         <div className="video-tutorial anchor-section" id="sorting-route-save"><h3>如何保存方案</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何保存方案操作视频"><source src="/guides/route-planning-save.m4v" type="video/mp4"/></video></div></div>
       </div>
     </section>
