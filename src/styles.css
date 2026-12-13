@@ -115,6 +115,7 @@ button { font: inherit; cursor: pointer; }
 .video-tutorial + .video-tutorial { margin-top: 54px; }
 .video-tutorial h3 { margin: 0 0 16px; color: var(--primary-dark); font-size: 20px; letter-spacing: -.02em; }
 .video-card { padding: 12px; overflow: hidden; background: #0d2139; border: 1px solid #cbd9e8; border-radius: 17px; box-shadow: 0 12px 30px rgba(24,61,103,.12); }
+.video-placeholder { min-height: 132px; display: grid; place-items: center; color: #6f8298; background: #edf3f9; border: 1px dashed #b8c9dc; border-radius: 17px; font-size: 15px; font-weight: 700; }
 .guide-video { width: 100%; max-height: 72vh; display: block; background: #071526; border-radius: 10px; }
 
 .lightbox { position: fixed; inset: 0; z-index: 100; padding: 44px; display: grid; place-items: center; background: rgba(7,25,48,.9); backdrop-filter: blur(8px); }
