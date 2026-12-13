@@ -34,12 +34,12 @@ const chapterSets = {
     { id: 'sorting', number: '04', title: '分箱管理', subitems: [
       { id: 'sorting-archive', label: '4.1　分箱档案' },
       { id: 'sorting-split', label: '4.1.1　拆分', nested: true, featured: true, icon: 'split' },
-      { id: 'sorting-split-point', label: '4.1.1.1　按点拆分', deep: true },
-      { id: 'sorting-split-map', label: '4.1.1.2　按地图拆分', deep: true },
+      { id: 'sorting-split-point', label: '按点拆分', deep: true },
+      { id: 'sorting-split-map', label: '按地图拆分', deep: true },
       { id: 'sorting-route', label: '4.1.2　路线规划', nested: true, featured: true, icon: 'route' },
-      { id: 'sorting-route-direction', label: '4.1.2.1　更改起始结束方位', deep: true },
-      { id: 'sorting-route-order', label: '4.1.2.2　按区块顺序派送', deep: true },
-      { id: 'sorting-route-save', label: '4.1.2.3　保存方案', deep: true },
+      { id: 'sorting-route-direction', label: '更改起始结束方位', deep: true },
+      { id: 'sorting-route-order', label: '按区块顺序派送', deep: true },
+      { id: 'sorting-route-save', label: '保存方案', deep: true },
       { id: 'sorting-statistics', label: '4.2　子分箱配送统计' },
     ] },
     { id: 'drivers', number: '05', title: '司机管理', subitems: [
