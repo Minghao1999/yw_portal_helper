@@ -247,7 +247,7 @@ function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setAc
     setActiveId(id)
     setActiveSectionId(null)
     onClose()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.requestAnimationFrame(() => document.getElementById(`chapter-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
   function selectSection(chapterId, sectionId) {
     setActiveId(chapterId)
@@ -258,7 +258,7 @@ function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setAc
   function selectModule() {
     setActiveSectionId(null)
     onClose()
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.requestAnimationFrame(() => document.getElementById(`module-${activeModule}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
   function selectModuleSection(sectionId) {
     setActiveSectionId(sectionId)
@@ -400,46 +400,61 @@ export default function App() {
   const merchantSections = merchantContent[language].sections
   const navigationChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborChapters : null
   const moduleSections = activeModule === 'merchant' ? merchantSections : []
-  const activeChapter = chapters.find((chapter) => chapter.id === activeId) ?? chapters[0]
-  const activeLaborChapter = laborChapters.find((chapter) => chapter.id === activeId) ?? laborChapters[0]
-  const moduleChapter = { number: '01', title: ui.modules[activeModule] }
+  const laborDisplayChapters = [laborChapters.find((chapter) => chapter.id === 'labor-management'), laborChapters.find((chapter) => chapter.id === 'labor-quotation')].filter(Boolean)
 
   useEffect(() => {
     document.documentElement.lang = languageOptions.find((item) => item.id === language).htmlLang
   }, [language])
 
   useEffect(() => {
-    const sectionIds = navigationChapters
-      ? navigationChapters.find((chapter) => chapter.id === activeId)?.subitems?.map((item) => item.id) ?? []
-      : moduleSections.map((section) => section.id)
-    if (!sectionIds.length) return undefined
+    const moduleIds = ['delivery', 'labor', 'finance', 'merchant']
 
-    function syncActiveSection() {
-      const trackingLine = window.innerWidth <= 900 ? 96 : 116
+    function syncScrollPosition() {
+      const trackingLine = window.innerWidth <= 900 ? 168 : 118
+      let currentModule = moduleIds[0]
+      for (const moduleId of moduleIds) {
+        const module = document.getElementById(`module-${moduleId}`)
+        if (module && module.getBoundingClientRect().top <= trackingLine) currentModule = moduleId
+      }
+
+      const currentChapters = currentModule === 'delivery' ? chapters : currentModule === 'labor' ? laborDisplayChapters : []
+      let currentChapterId = currentChapters[0]?.id ?? null
+      for (const chapter of currentChapters) {
+        const chapterElement = document.getElementById(`chapter-${chapter.id}`)
+        if (chapterElement && chapterElement.getBoundingClientRect().top <= trackingLine) currentChapterId = chapter.id
+      }
+
       let currentSectionId = null
+      const sectionIds = currentModule === 'merchant'
+        ? merchantSections.map((section) => section.id)
+        : currentChapters.find((chapter) => chapter.id === currentChapterId)?.subitems?.map((item) => item.id) ?? []
       for (const sectionId of sectionIds) {
         const section = document.getElementById(sectionId)
         if (section && section.getBoundingClientRect().top <= trackingLine) currentSectionId = sectionId
       }
+
+      setActiveModule((current) => current === currentModule ? current : currentModule)
+      if (currentChapterId) setActiveId((current) => current === currentChapterId ? current : currentChapterId)
       setActiveSectionId((current) => current === currentSectionId ? current : currentSectionId)
     }
 
-    const frame = window.requestAnimationFrame(syncActiveSection)
-    window.addEventListener('scroll', syncActiveSection, { passive: true })
-    window.addEventListener('resize', syncActiveSection)
+    const frame = window.requestAnimationFrame(syncScrollPosition)
+    window.addEventListener('scroll', syncScrollPosition, { passive: true })
+    window.addEventListener('resize', syncScrollPosition)
     return () => {
       window.cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', syncActiveSection)
-      window.removeEventListener('resize', syncActiveSection)
+      window.removeEventListener('scroll', syncScrollPosition)
+      window.removeEventListener('resize', syncScrollPosition)
     }
-  }, [activeId, moduleSections, navigationChapters])
+  }, [language])
 
   function changeLanguage(nextLanguage) {
     setLanguage(nextLanguage)
     if (activeModule === 'delivery') setActiveId(nextLanguage === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
     setSidebarOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const targetId = activeModule === 'delivery' && nextLanguage !== 'zh' ? 'chapter-tickets' : `module-${activeModule}`
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
   }
 
   function changeModule(nextModule) {
@@ -447,10 +462,17 @@ export default function App() {
     if (nextModule === 'labor') setActiveId('labor-management')
     if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    window.requestAnimationFrame(() => document.getElementById(`module-${nextModule}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
   }
 
-  const displayedChapter = activeModule === 'delivery' ? activeChapter : activeModule === 'labor' ? activeLaborChapter : moduleChapter
-
-  return <div className="app-shell"><Topbar activeModule={activeModule} setActiveModule={changeModule} language={language} onLanguageChange={changeLanguage} ui={ui} onOpenMenu={() => setSidebarOpen(true)}/><Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} activeModule={activeModule} activeId={activeId} activeSectionId={activeSectionId} setActiveId={setActiveId} setActiveSectionId={setActiveSectionId} navigationChapters={navigationChapters} moduleSections={moduleSections} ui={ui}/><main className="main-content" id="main-content"><div className="content-wrap"><PageHeading chapter={displayedChapter} ui={ui}/>{activeModule === 'delivery' && <ChapterContent id={activeId} language={language} ui={ui}/>} {activeModule === 'labor' && activeId === 'labor-quotation' && <LaborQuotationChapter language={language}/>} {activeModule === 'labor' && activeId === 'labor-management' && <LaborChapter language={language} ui={ui}/>} {activeModule === 'merchant' && <MerchantChapter language={language} ui={ui}/>}</div></main></div>
+  return <div className="app-shell"><Topbar activeModule={activeModule} setActiveModule={changeModule} language={language} onLanguageChange={changeLanguage} ui={ui} onOpenMenu={() => setSidebarOpen(true)}/><Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} activeModule={activeModule} activeId={activeId} activeSectionId={activeSectionId} setActiveId={setActiveId} setActiveSectionId={setActiveSectionId} navigationChapters={navigationChapters} moduleSections={moduleSections} ui={ui}/><main className="main-content" id="main-content"><div className="content-wrap">
+    <section className="continuous-module" id="module-delivery">
+      {chapters.map((chapter) => <article className="continuous-chapter" id={`chapter-${chapter.id}`} key={chapter.id}><PageHeading chapter={chapter} ui={ui}/><ChapterContent id={chapter.id} language={language} ui={ui}/></article>)}
+    </section>
+    <section className="continuous-module" id="module-labor">
+      {laborDisplayChapters.map((chapter) => <article className="continuous-chapter" id={`chapter-${chapter.id}`} key={chapter.id}><PageHeading chapter={chapter} ui={ui}/>{chapter.id === 'labor-management' ? <LaborChapter language={language} ui={ui}/> : <LaborQuotationChapter language={language}/>}</article>)}
+    </section>
+    <section className="continuous-module" id="module-finance"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.finance }} ui={ui}/><div className="empty-section" aria-hidden="true"/></article></section>
+    <section className="continuous-module" id="module-merchant"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.merchant }} ui={ui}/><MerchantChapter language={language} ui={ui}/></article></section>
+  </div></main></div>
 }
