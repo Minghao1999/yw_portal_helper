@@ -400,7 +400,7 @@ export default function App() {
   const merchantSections = merchantContent[language].sections
   const navigationChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborChapters : null
   const moduleSections = activeModule === 'merchant' ? merchantSections : []
-  const laborDisplayChapters = [laborChapters.find((chapter) => chapter.id === 'labor-management'), laborChapters.find((chapter) => chapter.id === 'labor-quotation')].filter(Boolean)
+  const laborDisplayChapters = laborChapters
 
   useEffect(() => {
     document.documentElement.lang = languageOptions.find((item) => item.id === language).htmlLang
@@ -444,7 +444,9 @@ export default function App() {
     if (activeModule === 'delivery') setActiveId(nextLanguage === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
     setSidebarOpen(false)
-    const targetId = activeModule === 'delivery' && nextLanguage !== 'zh' ? 'chapter-tickets' : `module-${activeModule}`
+    const targetId = activeModule === 'delivery' && nextLanguage !== 'zh'
+      ? 'chapter-tickets'
+      : activeModule === 'labor' ? 'chapter-labor-management' : `module-${activeModule}`
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
   }
 
@@ -453,7 +455,8 @@ export default function App() {
     if (nextModule === 'labor') setActiveId('labor-management')
     if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const targetId = nextModule === 'labor' ? 'chapter-labor-management' : `module-${nextModule}`
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
   }
 
   return <div className="app-shell"><Topbar activeModule={activeModule} setActiveModule={changeModule} language={language} onLanguageChange={changeLanguage} ui={ui} onOpenMenu={() => setSidebarOpen(true)}/><Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} activeModule={activeModule} activeId={activeId} activeSectionId={activeSectionId} setActiveId={setActiveId} setActiveSectionId={setActiveSectionId} navigationChapters={navigationChapters} moduleSections={moduleSections} ui={ui}/><main className="main-content" id="main-content"><div className="content-wrap">
