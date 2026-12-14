@@ -190,6 +190,63 @@ const laborChapterSets = {
   ],
 }
 
+const financeChapterSets = {
+  zh: [
+    { id: 'finance-delivery', number: '01', title: '派送账单', subitems: [
+      { id: 'finance-status', label: '1.1　账单状态' },
+      { id: 'finance-detail', label: '1.2　账单详情' },
+      { id: 'finance-export', label: '1.3　账单导出' },
+      { id: 'finance-confirm', label: '1.4　账单确认及发票上传' },
+      { id: 'finance-payment', label: '1.5　付款状态及凭证查询' },
+    ] },
+    { id: 'finance-labor', number: '02', title: '劳务账单' },
+  ],
+  en: [
+    { id: 'finance-delivery', number: '01', title: 'Delivery Bills', subitems: [
+      { id: 'finance-status', label: '1.1　Bill Status' },
+      { id: 'finance-detail', label: '1.2　Bill Details' },
+      { id: 'finance-export', label: '1.3　Bill Export' },
+      { id: 'finance-confirm', label: '1.4　Confirmation & Invoice Upload' },
+      { id: 'finance-payment', label: '1.5　Payment Status & Receipt' },
+    ] },
+    { id: 'finance-labor', number: '02', title: 'Labor Bills' },
+  ],
+  es: [
+    { id: 'finance-delivery', number: '01', title: 'Facturas de reparto', subitems: [
+      { id: 'finance-status', label: '1.1　Estado de la factura' },
+      { id: 'finance-detail', label: '1.2　Detalle de la factura' },
+      { id: 'finance-export', label: '1.3　Exportación de facturas' },
+      { id: 'finance-confirm', label: '1.4　Confirmación y carga de factura' },
+      { id: 'finance-payment', label: '1.5　Estado y comprobante de pago' },
+    ] },
+    { id: 'finance-labor', number: '02', title: 'Facturas laborales' },
+  ],
+}
+
+const financeContent = {
+  zh: [
+    { id: 'finance-status', index: '1.1', title: '账单状态', paragraphs: ['注意：【账单确认（Bill Confirmation）】主界面仅展示账单日期及各项费用的汇总金额，点击【详情（Detail）】查看完整账单明细。'], bullets: ['【待确认（Pending）】新账单已生成，但车队尚未完成账单确认。', '【审核中（Under Review）】车队已确认账单并上传发票（目前暂不支持在线更新发票，如需更新，请线下联系相关人员）。', '【已确认（Confirmed）】付款申请已审批通过，可通过“支付状态”字段查看付款进度及付款凭证。'], image: 'finance-bill-status.png' },
+    { id: 'finance-detail', index: '1.2', title: '账单详情', paragraphs: ['账单详情页面顶部展示各项费用汇总，支持按指定车队编号筛选账单及账单明细。'], bullets: ['【账单明细（Box Bill）】按分箱号展示，包括网格、预计提货日期、包裹数量、妥投率及派送费用等信息。', '【违规金明细（Parcel Bill）】按运单号展示违规罚款明细，包括罚款类型及罚款金额等。', '【账单调整项（Adjustments）】展示各类特殊场景下人工调整账单金额的明细。', '【子分箱明细（Sub-Route Detail）】不参与账单金额计算，仅供车队对账参考。'], image: 'finance-bill-detail.png' },
+    { id: 'finance-export', index: '1.3', title: '账单导出', bullets: ['主界面导出：目前仅支持按单个账期逐条导出账单数据。', '详情页面导出：账单详情页面也支持导出当前账单明细。'] },
+    { id: 'finance-confirm', index: '1.4', title: '账单确认及发票上传', steps: ['在主界面找到对应账期，点击【确认（Confirm）】。', '页面弹出【上传发票】窗口。', '选择需要上传的发票文件（提交后不支持在线修改，请在上传前核对信息）。', '上传完成后，点击【确认并提交（Confirm & Submit）】，完成账单确认。', '提交后，该账期账单状态更新为【审核中】，可在对应页面查看。'], note: '注意：在详情页面也可点击【确认账单】，系统将自动返回主界面并弹出发票上传窗口，其余操作流程一致。', image: 'finance-confirm-invoice.png' },
+    { id: 'finance-payment', index: '1.5', title: '账单付款状态及付款凭证查询', paragraphs: ['进入【已确认（Confirmed）】页面，通过【付款状态（Payment Status）】字段查看账单付款情况。', '点击【已付款（Paid）】，系统将弹出窗口，可查看并下载对应账期的付款凭证。'], image: 'finance-payment-status.png' },
+  ],
+  en: [
+    { id: 'finance-status', index: '1.1', title: 'Bill Status', paragraphs: ['Note: The Bill Confirmation home page shows only the billing period and summarized amounts for each charge. Click Detail to view the complete bill breakdown.'], bullets: ['Pending: A new bill has been generated, but the fleet has not yet confirmed it.', 'Under Review: The fleet has confirmed the bill and uploaded an invoice. Online invoice replacement is not currently supported; contact the relevant team offline if an update is needed.', 'Confirmed: The payment request has been approved. Check the Payment Status field for payment progress and the payment receipt.'], image: 'finance-bill-status.png' },
+    { id: 'finance-detail', index: '1.2', title: 'Bill Details', paragraphs: ['The top of the bill details page summarizes all charges and allows bills and line items to be filtered by a specific fleet number.'], bullets: ['Box Bill: Displays records by box number, including zone, expected pickup date, package count, delivery success rate, and delivery fee.', 'Parcel Bill: Displays penalty details by waybill number, including the penalty type and amount.', 'Adjustments: Displays manual bill adjustments made for special scenarios.', 'Sub-Route Detail: Does not affect the bill amount and is provided only for fleet reconciliation.'], image: 'finance-bill-detail.png' },
+    { id: 'finance-export', index: '1.3', title: 'Bill Export', bullets: ['Home page export: Bill data can currently be exported one billing period at a time.', 'Details page export: The current bill breakdown can also be exported from the bill details page.'] },
+    { id: 'finance-confirm', index: '1.4', title: 'Bill Confirmation and Invoice Upload', steps: ['Find the applicable billing period on the home page and click Confirm.', 'The Upload Invoice window appears.', 'Select the invoice file to upload. Submitted files cannot be changed online, so verify the information before uploading.', 'After the upload is complete, click Confirm & Submit to confirm the bill.', 'After submission, the bill status changes to Under Review and can be viewed on the corresponding page.'], note: 'Note: You can also click Confirm Bill on the details page. The system returns to the home page and opens the invoice upload window; the remaining steps are the same.', image: 'finance-confirm-invoice.png' },
+    { id: 'finance-payment', index: '1.5', title: 'Payment Status and Payment Receipt', paragraphs: ['Open the Confirmed page and use the Payment Status field to check the bill payment status.', 'Click Paid to open a window where you can view and download the payment receipt for that billing period.'], image: 'finance-payment-status.png' },
+  ],
+  es: [
+    { id: 'finance-status', index: '1.1', title: 'Estado de la factura', paragraphs: ['Nota: La página principal de Bill Confirmation solo muestra el período de facturación y los importes resumidos de cada cargo. Haga clic en Detail para consultar el desglose completo.'], bullets: ['Pendiente: Se ha generado una nueva factura, pero la flota todavía no la ha confirmado.', 'En revisión: La flota confirmó la factura y cargó una factura comercial. Actualmente no se permite reemplazarla en línea; si necesita actualizarla, póngase en contacto con el equipo correspondiente por otro medio.', 'Confirmada: La solicitud de pago fue aprobada. Consulte el campo Payment Status para ver el avance del pago y el comprobante.'], image: 'finance-bill-status.png' },
+    { id: 'finance-detail', index: '1.2', title: 'Detalle de la factura', paragraphs: ['La parte superior de la página resume todos los cargos y permite filtrar la factura y sus partidas por un número de flota específico.'], bullets: ['Box Bill: Muestra los registros por número de caja, incluida la zona, la fecha prevista de recogida, la cantidad de paquetes, la tasa de entrega y la tarifa de reparto.', 'Parcel Bill: Muestra las penalizaciones por número de guía, incluido el tipo y el importe de la penalización.', 'Adjustments: Muestra los ajustes manuales del importe realizados en situaciones especiales.', 'Sub-Route Detail: No interviene en el cálculo del importe y se ofrece únicamente como referencia para la conciliación de la flota.'], image: 'finance-bill-detail.png' },
+    { id: 'finance-export', index: '1.3', title: 'Exportación de facturas', bullets: ['Exportación desde la página principal: Actualmente los datos solo pueden exportarse período por período.', 'Exportación desde la página de detalles: El desglose de la factura actual también puede exportarse desde esta página.'] },
+    { id: 'finance-confirm', index: '1.4', title: 'Confirmación de la factura y carga del comprobante', steps: ['Busque el período correspondiente en la página principal y haga clic en Confirm.', 'Se abrirá la ventana para cargar la factura.', 'Seleccione el archivo que desea cargar. Después del envío no podrá modificarlo en línea; verifique la información antes de cargarlo.', 'Cuando termine la carga, haga clic en Confirm & Submit para confirmar la factura.', 'Después del envío, el estado cambia a En revisión y puede consultarse en la página correspondiente.'], note: 'Nota: También puede hacer clic en Confirm Bill desde la página de detalles. El sistema volverá a la página principal y abrirá la ventana de carga; el resto del proceso es el mismo.', image: 'finance-confirm-invoice.png' },
+    { id: 'finance-payment', index: '1.5', title: 'Estado de pago y comprobante', paragraphs: ['Abra la página Confirmed y consulte el campo Payment Status para comprobar el estado de pago.', 'Haga clic en Paid para abrir una ventana donde podrá ver y descargar el comprobante del período correspondiente.'], image: 'finance-payment-status.png' },
+  ],
+}
+
 function Icon({ name, size = 20 }) {
   const icons = {
     menu: <path d="M4 7h16M4 12h16M4 17h16"/>,
@@ -377,6 +434,25 @@ function LaborQuotationChapter({ language }) {
   return <section className="guide-section guide-section--first"><div className="status-notice"><span>{quotation.badge}</span><strong>{quotation.notice}</strong></div></section>
 }
 
+function FinanceDeliveryChapter({ language, ui }) {
+  const sections = financeContent[language]
+  let imageNumber = 0
+  return <>{sections.map((section, sectionIndex) => {
+    if (section.image) imageNumber += 1
+    const currentImageNumber = imageNumber
+    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}>
+      <SubsectionHeading index={section.index}>{section.title}</SubsectionHeading>
+      <div className="guide-copy">
+        {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+        {section.steps && <ol className="guide-steps">{section.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
+        {section.note && <p className="guide-copy__note">{section.note}</p>}
+      </div>
+      {section.image && <Screenshot src={`/guides/${section.image}`} alt={section.title} number={`0${currentImageNumber}`} ui={ui}/>}
+    </section>
+  })}</>
+}
+
 function ChapterContent({ id, language, ui }) {
   if (id === 'tickets') return <TicketsChapter language={language} ui={ui}/>
   if (language !== 'zh') return <div className="empty-section" aria-hidden="true"/>
@@ -397,8 +473,9 @@ export default function App() {
   const ui = uiCopy[language]
   const chapters = chapterSets[language]
   const laborChapters = laborChapterSets[language]
+  const financeChapters = financeChapterSets[language]
   const merchantSections = merchantContent[language].sections
-  const navigationChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborChapters : null
+  const navigationChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborChapters : activeModule === 'finance' ? financeChapters : null
   const moduleSections = activeModule === 'merchant' ? merchantSections : []
   const laborDisplayChapters = laborChapters
 
@@ -409,7 +486,7 @@ export default function App() {
   useEffect(() => {
     function syncScrollPosition() {
       const trackingLine = window.innerWidth <= 900 ? 168 : 118
-      const currentChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborDisplayChapters : []
+      const currentChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborDisplayChapters : activeModule === 'finance' ? financeChapters : []
       let currentChapterId = currentChapters[0]?.id ?? null
       for (const chapter of currentChapters) {
         const chapterElement = document.getElementById(`chapter-${chapter.id}`)
@@ -453,6 +530,7 @@ export default function App() {
   function changeModule(nextModule) {
     setActiveModule(nextModule)
     if (nextModule === 'labor') setActiveId('labor-management')
+    if (nextModule === 'finance') setActiveId('finance-delivery')
     if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
     const targetId = nextModule === 'labor' ? 'chapter-labor-management' : `module-${nextModule}`
@@ -466,7 +544,9 @@ export default function App() {
     {activeModule === 'labor' && <section className="continuous-module" id="module-labor">
       {laborDisplayChapters.map((chapter) => <article className="continuous-chapter" id={`chapter-${chapter.id}`} key={chapter.id}><PageHeading chapter={chapter} ui={ui}/>{chapter.id === 'labor-management' ? <LaborChapter language={language} ui={ui}/> : <LaborQuotationChapter language={language}/>}</article>)}
     </section>}
-    {activeModule === 'finance' && <section className="continuous-module" id="module-finance"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.finance }} ui={ui}/><div className="empty-section" aria-hidden="true"/></article></section>}
+    {activeModule === 'finance' && <section className="continuous-module" id="module-finance">
+      {financeChapters.map((chapter) => <article className="continuous-chapter" id={`chapter-${chapter.id}`} key={chapter.id}><PageHeading chapter={chapter} ui={ui}/>{chapter.id === 'finance-delivery' ? <FinanceDeliveryChapter language={language} ui={ui}/> : <div className="empty-section" aria-hidden="true"/>}</article>)}
+    </section>}
     {activeModule === 'merchant' && <section className="continuous-module" id="module-merchant"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.merchant }} ui={ui}/><MerchantChapter language={language} ui={ui}/></article></section>}
   </div></main></div>
 }
