@@ -407,17 +407,9 @@ export default function App() {
   }, [language])
 
   useEffect(() => {
-    const moduleIds = ['delivery', 'labor', 'finance', 'merchant']
-
     function syncScrollPosition() {
       const trackingLine = window.innerWidth <= 900 ? 168 : 118
-      let currentModule = moduleIds[0]
-      for (const moduleId of moduleIds) {
-        const module = document.getElementById(`module-${moduleId}`)
-        if (module && module.getBoundingClientRect().top <= trackingLine) currentModule = moduleId
-      }
-
-      const currentChapters = currentModule === 'delivery' ? chapters : currentModule === 'labor' ? laborDisplayChapters : []
+      const currentChapters = activeModule === 'delivery' ? chapters : activeModule === 'labor' ? laborDisplayChapters : []
       let currentChapterId = currentChapters[0]?.id ?? null
       for (const chapter of currentChapters) {
         const chapterElement = document.getElementById(`chapter-${chapter.id}`)
@@ -425,7 +417,7 @@ export default function App() {
       }
 
       let currentSectionId = null
-      const sectionIds = currentModule === 'merchant'
+      const sectionIds = activeModule === 'merchant'
         ? merchantSections.map((section) => section.id)
         : currentChapters.find((chapter) => chapter.id === currentChapterId)?.subitems?.map((item) => item.id) ?? []
       for (const sectionId of sectionIds) {
@@ -433,7 +425,6 @@ export default function App() {
         if (section && section.getBoundingClientRect().top <= trackingLine) currentSectionId = sectionId
       }
 
-      setActiveModule((current) => current === currentModule ? current : currentModule)
       if (currentChapterId) setActiveId((current) => current === currentChapterId ? current : currentChapterId)
       setActiveSectionId((current) => current === currentSectionId ? current : currentSectionId)
     }
@@ -446,7 +437,7 @@ export default function App() {
       window.removeEventListener('scroll', syncScrollPosition)
       window.removeEventListener('resize', syncScrollPosition)
     }
-  }, [language])
+  }, [activeModule, language])
 
   function changeLanguage(nextLanguage) {
     setLanguage(nextLanguage)
@@ -462,17 +453,17 @@ export default function App() {
     if (nextModule === 'labor') setActiveId('labor-management')
     if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
     setActiveSectionId(null)
-    window.requestAnimationFrame(() => document.getElementById(`module-${nextModule}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return <div className="app-shell"><Topbar activeModule={activeModule} setActiveModule={changeModule} language={language} onLanguageChange={changeLanguage} ui={ui} onOpenMenu={() => setSidebarOpen(true)}/><Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} activeModule={activeModule} activeId={activeId} activeSectionId={activeSectionId} setActiveId={setActiveId} setActiveSectionId={setActiveSectionId} navigationChapters={navigationChapters} moduleSections={moduleSections} ui={ui}/><main className="main-content" id="main-content"><div className="content-wrap">
-    <section className="continuous-module" id="module-delivery">
+    {activeModule === 'delivery' && <section className="continuous-module" id="module-delivery">
       {chapters.map((chapter) => <article className="continuous-chapter" id={`chapter-${chapter.id}`} key={chapter.id}><PageHeading chapter={chapter} ui={ui}/><ChapterContent id={chapter.id} language={language} ui={ui}/></article>)}
-    </section>
-    <section className="continuous-module" id="module-labor">
+    </section>}
+    {activeModule === 'labor' && <section className="continuous-module" id="module-labor">
       {laborDisplayChapters.map((chapter) => <article className="continuous-chapter" id={`chapter-${chapter.id}`} key={chapter.id}><PageHeading chapter={chapter} ui={ui}/>{chapter.id === 'labor-management' ? <LaborChapter language={language} ui={ui}/> : <LaborQuotationChapter language={language}/>}</article>)}
-    </section>
-    <section className="continuous-module" id="module-finance"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.finance }} ui={ui}/><div className="empty-section" aria-hidden="true"/></article></section>
-    <section className="continuous-module" id="module-merchant"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.merchant }} ui={ui}/><MerchantChapter language={language} ui={ui}/></article></section>
+    </section>}
+    {activeModule === 'finance' && <section className="continuous-module" id="module-finance"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.finance }} ui={ui}/><div className="empty-section" aria-hidden="true"/></article></section>}
+    {activeModule === 'merchant' && <section className="continuous-module" id="module-merchant"><article className="continuous-chapter"><PageHeading chapter={{ number: '01', title: ui.modules.merchant }} ui={ui}/><MerchantChapter language={language} ui={ui}/></article></section>}
   </div></main></div>
 }
