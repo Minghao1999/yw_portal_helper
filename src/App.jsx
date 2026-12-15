@@ -124,47 +124,64 @@ const chapterSets = {
 const deliveryContent = {
   zh: {
     portal: '供应商门户', enterWebsite: '进入网站', loginAlt: '供应商门户登录页面操作说明',
+    loginNotice: '注意：如果是第一次登录，则必须使用【验证码登录】。第一次登录后，使用供应商提供给 YWE 的手机号或者邮箱注册用户名和密码。',
     quotationBadge: '暂停', quotationNotice: '报价管理功能暂时关闭，开启时间另行通知！', forecastAlt: '货量预测页面',
+    forecastDescription: '可查看供应商选择的车队管理网格下次提货的预测货量，可提前安排司机人数等。',
     sorting: {
       archive: '分箱档案', split: '拆分', splitPoint: '按点拆分', splitMap: '按地图拆分', route: '路线规划',
       routeDirection: '如何更改派送路线的起始结束方位', routeOrder: '重新画区块派送', routeSave: '如何保存方案',
       fence: '围栏具体操作指导', guideEyebrow: '在线操作指导', guideOpen: '打开围栏具体操作指导', guideAction: '查看指导',
-      statistics: '子分箱配送统计', statisticsAlt: '子分箱配送统计页面', videoSuffix: '操作视频',
+      statistics: '子分箱配送统计', statisticsDescription: '如果分箱被车队长拆分，可以在此处查看被拆分的“子分箱”信息。', statisticsAlt: '子分箱配送统计页面', videoSuffix: '操作视频',
     },
-    drivers: { listAlt: '司机档案列表', add: '如何添加司机', addAlt: '添加司机操作步骤', edit: '如何编辑司机', editAlt: '编辑司机操作步骤' },
-    shipments: { returnOrders: '待反仓运单查询', returnOrdersAlt: '待反仓运单查询页面' },
+    drivers: {
+      listAlt: '司机档案列表', add: '如何添加司机', addAlt: '添加司机操作步骤', edit: '如何编辑司机', editAlt: '编辑司机操作步骤',
+      addSteps: ['点击【添加司机】', '填写司机信息', '点击【确定】'],
+      editSteps: ['点击【编辑】', '修改司机【密码】或者【状态】', '点击【确定】'],
+    },
+    shipments: { returnOrders: '待反仓运单查询', returnOrdersDescription: '可查询被管理的司机需要反仓的所有运单。', returnOrdersAlt: '待反仓运单查询页面' },
     podPageAlt: 'POD工单页面', podAppealAlt: 'POD工单申诉页面',
   },
   en: {
     portal: 'Supplier Portal', enterWebsite: 'Visit Website', loginAlt: 'Supplier portal login instructions',
+    loginNotice: 'Note: For your first login, you must use 【Verification Code Login】. After the first login, use the phone number or email address the supplier provided to YWE to register a username and password.',
     quotationBadge: 'Paused', quotationNotice: 'Quotation management is temporarily unavailable. The reopening time will be announced separately.', forecastAlt: 'Volume forecast page',
+    forecastDescription: "View the forecast volume for the supplier's selected fleet-management grids at the next pickup, so driver staffing and other arrangements can be planned in advance.",
     sorting: {
       archive: 'Sorting Profiles', split: 'Split', splitPoint: 'Split by Point', splitMap: 'Split on Map', route: 'Route Planning',
       routeDirection: 'How to Change the Start and End Direction of a Delivery Route', routeOrder: 'Redraw Delivery Blocks', routeSave: 'How to Save a Plan',
       fence: 'Fence Operation Guide', guideEyebrow: 'Online Guide', guideOpen: 'Open the Fence Operation Guide', guideAction: 'View Guide',
-      statistics: 'Sub-box Delivery Statistics', statisticsAlt: 'Sub-box delivery statistics page', videoSuffix: 'tutorial video',
+      statistics: 'Sub-box Delivery Statistics', statisticsDescription: 'If a sorting box is split by the fleet manager, you can view information about the resulting “sub-boxes” here.', statisticsAlt: 'Sub-box delivery statistics page', videoSuffix: 'tutorial video',
     },
-    drivers: { listAlt: 'Driver profile list', add: 'How to Add a Driver', addAlt: 'Steps to add a driver', edit: 'How to Edit a Driver', editAlt: 'Steps to edit a driver' },
-    shipments: { returnOrders: 'Return-to-Warehouse Waybill Search', returnOrdersAlt: 'Return-to-warehouse waybill search page' },
+    drivers: {
+      listAlt: 'Driver profile list', add: 'How to Add a Driver', addAlt: 'Steps to add a driver', edit: 'How to Edit a Driver', editAlt: 'Steps to edit a driver',
+      addSteps: ['Click 【Add Driver】', 'Enter the driver information', 'Click 【Confirm】'],
+      editSteps: ['Click 【Edit】', "Update the driver's 【Password】 or 【Status】", 'Click 【Confirm】'],
+    },
+    shipments: { returnOrders: 'Return-to-Warehouse Waybill Search', returnOrdersDescription: 'You can search all waybills that drivers under your management need to return to the warehouse.', returnOrdersAlt: 'Return-to-warehouse waybill search page' },
     podPageAlt: 'POD work order page', podAppealAlt: 'POD work order appeal page',
   },
   es: {
     portal: 'Portal de proveedores', enterWebsite: 'Entrar al sitio web', loginAlt: 'Instrucciones de inicio de sesión del portal de proveedores',
+    loginNotice: 'Nota: Para el primer inicio de sesión, debe utilizar 【Inicio de sesión con código de verificación】. Después del primer inicio de sesión, utilice el número de teléfono o el correo electrónico facilitado por el proveedor a YWE para registrar un nombre de usuario y una contraseña.',
     quotationBadge: 'Pausado', quotationNotice: 'La gestión de cotizaciones está temporalmente desactivada. La fecha de reapertura se anunciará por separado.', forecastAlt: 'Página de pronóstico de volumen',
+    forecastDescription: 'Permite consultar el volumen previsto para la próxima recogida en las cuadrículas de gestión de flota seleccionadas por el proveedor, a fin de planificar con antelación el número de conductores y otros recursos.',
     sorting: {
       archive: 'Perfiles de clasificación', split: 'División', splitPoint: 'Dividir por punto', splitMap: 'Dividir en el mapa', route: 'Planificación de rutas',
       routeDirection: 'Cómo cambiar la dirección inicial y final de la ruta de reparto', routeOrder: 'Redibujar zonas de reparto', routeSave: 'Cómo guardar el plan',
       fence: 'Guía de operación de cercas', guideEyebrow: 'Guía en línea', guideOpen: 'Abrir la guía de operación de cercas', guideAction: 'Ver guía',
-      statistics: 'Estadísticas de reparto por subcaja', statisticsAlt: 'Página de estadísticas de reparto por subcaja', videoSuffix: 'vídeo tutorial',
+      statistics: 'Estadísticas de reparto por subcaja', statisticsDescription: 'Si el jefe de flota divide una caja de clasificación, aquí puede consultar la información de las «subcajas» resultantes.', statisticsAlt: 'Página de estadísticas de reparto por subcaja', videoSuffix: 'vídeo tutorial',
     },
-    drivers: { listAlt: 'Lista de perfiles de conductores', add: 'Cómo añadir un conductor', addAlt: 'Pasos para añadir un conductor', edit: 'Cómo editar un conductor', editAlt: 'Pasos para editar un conductor' },
-    shipments: { returnOrders: 'Consulta de envíos para devolución al almacén', returnOrdersAlt: 'Página de consulta de envíos para devolución al almacén' },
+    drivers: {
+      listAlt: 'Lista de perfiles de conductores', add: 'Cómo añadir un conductor', addAlt: 'Pasos para añadir un conductor', edit: 'Cómo editar un conductor', editAlt: 'Pasos para editar un conductor',
+      addSteps: ['Haga clic en 【Añadir conductor】', 'Complete la información del conductor', 'Haga clic en 【Confirmar】'],
+      editSteps: ['Haga clic en 【Editar】', 'Modifique la 【Contraseña】 o el 【Estado】 del conductor', 'Haga clic en 【Confirmar】'],
+    },
+    shipments: { returnOrders: 'Consulta de envíos para devolución al almacén', returnOrdersDescription: 'Puede consultar todos los envíos que los conductores bajo su gestión deben devolver al almacén.', returnOrdersAlt: 'Página de consulta de envíos para devolución al almacén' },
     podPageAlt: 'Página de órdenes de trabajo POD', podAppealAlt: 'Página de reclamación de órdenes POD',
   },
 }
 
-// 派送管理的文字和图片分开配置。英文、西班牙文目前共用中文图片；
-// 后续只需在 en 或 es 中覆盖对应字段，不需要修改页面组件。
+// 派送管理的文字和图片分开配置；各语言可覆盖自己的图片资源。
 const chineseDeliveryImages = {
   login: '/guides/login.png',
   forecast: '/guides/volume-forecast.png',
@@ -181,13 +198,27 @@ const chineseDeliveryImages = {
 
 const deliveryImagesByLanguage = {
   zh: { ...chineseDeliveryImages },
-  en: { ...chineseDeliveryImages },
-  es: { ...chineseDeliveryImages },
+  en: {
+    ...chineseDeliveryImages,
+    inquiry: ['/guides/inquiry-en-entry.png', '/guides/inquiry-en-process.png', '/guides/inquiry-en-batch.png'],
+    complaint: ['/guides/complaint-en-entry.png', '/guides/complaint-en-process.png', '/guides/complaint-en-batch.png'],
+  },
+  es: {
+    ...chineseDeliveryImages,
+    inquiry: ['/guides/inquiry-es-entry.png', '/guides/inquiry-es-process.png', '/guides/inquiry-es-batch.png'],
+    complaint: ['/guides/complaint-es-entry.png', '/guides/complaint-es-process.png', '/guides/complaint-es-batch.png'],
+  },
 }
 
 const workOrderContent = {
   zh: {
-    pod: 'POD工单',
+    pod: {
+      title: 'POD工单',
+      description: '可对POD上传错误导致客服审核失败的运单申诉。',
+      notice: '注意：YWE不再处理妥投失败的POD错误，只需查询已妥投的运单。',
+      stepsLabel: '申诉步骤',
+      steps: ['点击【申诉】', '填写申诉信息', '点击【提交申诉】'],
+    },
     inquiry: {
       title: '查件工单', badge: '7 天倒计时', notice: '若未在 7 天内处理或处理未通过，将进入客诉工单罚款；若在 7 天内处理完成且通过审核，可以减免扣罚。',
       sections: [
@@ -206,7 +237,13 @@ const workOrderContent = {
     },
   },
   en: {
-    pod: 'POD Work Order',
+    pod: {
+      title: 'POD Work Order',
+      description: 'Appeal waybills that failed customer service review because the POD was uploaded incorrectly.',
+      notice: 'Note: YWE no longer processes POD errors for failed deliveries. Only search for waybills that have already been delivered.',
+      stepsLabel: 'Appeal steps',
+      steps: ['Click 【Appeal】', 'Enter the appeal information', 'Click 【Submit Appeal】'],
+    },
     inquiry: {
       title: 'Inquiry Ticket', badge: '7-day deadline', notice: 'Inquiry tickets have a 7-day deadline. Unresolved tickets will become complaint tickets subject to penalties. Penalties may be waived if resolved and approved within 7 days.',
       sections: [
@@ -225,7 +262,13 @@ const workOrderContent = {
     },
   },
   es: {
-    pod: 'Orden de trabajo POD',
+    pod: {
+      title: 'Orden de trabajo POD',
+      description: 'Apele los envíos que no superaron la revisión de atención al cliente debido a una carga incorrecta del POD.',
+      notice: 'Nota: YWE ya no procesa errores de POD de entregas fallidas. Consulte únicamente los envíos que ya hayan sido entregados.',
+      stepsLabel: 'Pasos para apelar',
+      steps: ['Haga clic en 【Apelar】', 'Complete la información de la apelación', 'Haga clic en 【Enviar apelación】'],
+    },
     inquiry: {
       title: 'Consulta de paquetes', badge: 'Plazo de 7 días', notice: 'Las consultas de paquetes tienen un plazo de 7 días. Si no se resuelven a tiempo, pasarán a ser quejas sujetas a multas. Las multas podrán eximirse si se resuelven y aprueban dentro de los 7 días.',
       sections: [
@@ -247,15 +290,15 @@ const workOrderContent = {
 
 const merchantContent = {
   zh: { sections: [
-    { id: 'merchant-create', index: '1.1', title: '新建用户', images: ['merchant-zh-users.png', 'merchant-zh-create.png'] },
+    { id: 'merchant-create', index: '1.1', title: '新建用户', description: '权限设置中的子管理员拥有除【财务管理】外所有权限，具体详情请看下方图片。', images: ['merchant-zh-users.png', 'merchant-zh-create.png'] },
     { id: 'merchant-edit', index: '1.2', title: '编辑或删除用户', images: ['merchant-zh-edit.png'] },
   ] },
   en: { sections: [
-    { id: 'merchant-create', index: '1.1', title: 'Create User', images: ['merchant-en-users.png', 'merchant-en-create.png'] },
+    { id: 'merchant-create', index: '1.1', title: 'Create User', description: 'In permission settings, a sub-administrator has all permissions except 【Financial Management】. See the images below for details.', images: ['merchant-en-users.png', 'merchant-en-create.png'] },
     { id: 'merchant-edit', index: '1.2', title: 'Edit or Delete User', images: ['merchant-en-edit.png'] },
   ] },
   es: { sections: [
-    { id: 'merchant-create', index: '1.1', title: 'Crear usuario', images: ['merchant-es-users.png', 'merchant-es-create.png'] },
+    { id: 'merchant-create', index: '1.1', title: 'Crear usuario', description: 'En la configuración de permisos, un subadministrador tiene todos los permisos excepto 【Gestión financiera】. Consulte las imágenes siguientes para obtener más información.', images: ['merchant-es-users.png', 'merchant-es-create.png'] },
     { id: 'merchant-edit', index: '1.2', title: 'Editar o eliminar usuario', images: ['merchant-es-edit.png'] },
   ] },
 }
@@ -466,7 +509,7 @@ function SubsectionHeading({ index, children }) {
 function LoginChapter({ language, ui }) {
   const copy = deliveryContent[language]
   const images = deliveryImagesByLanguage[language]
-  return <section className="guide-section guide-section--first"><div className="portal-entry"><span className="portal-entry__icon"><Icon name="external" size={21}/></span><span className="portal-entry__text"><small>{copy.portal}</small><strong>supplier.yanwenexpress.com</strong></span><a href={portalUrl} target="_blank" rel="noreferrer">{copy.enterWebsite}<Icon name="external" size={15}/></a></div><Screenshot src={images.login} alt={copy.loginAlt} ui={ui}/></section>
+  return <section className="guide-section guide-section--first"><div className="portal-entry"><span className="portal-entry__icon"><Icon name="external" size={21}/></span><span className="portal-entry__text"><small>{copy.portal}</small><strong>supplier.yanwenexpress.com</strong></span><a href={portalUrl} target="_blank" rel="noreferrer">{copy.enterWebsite}<Icon name="external" size={15}/></a></div><p className="content-note">{copy.loginNotice}</p><Screenshot src={images.login} alt={copy.loginAlt} ui={ui}/></section>
 }
 
 function QuotationChapter({ language }) {
@@ -475,7 +518,8 @@ function QuotationChapter({ language }) {
 }
 
 function ForecastChapter({ language, ui }) {
-  return <section className="guide-section guide-section--first"><Screenshot src={deliveryImagesByLanguage[language].forecast} alt={deliveryContent[language].forecastAlt} ui={ui}/></section>
+  const copy = deliveryContent[language]
+  return <section className="guide-section guide-section--first"><p className="content-note">{copy.forecastDescription}</p><Screenshot src={deliveryImagesByLanguage[language].forecast} alt={copy.forecastAlt} ui={ui}/></section>
 }
 
 function SortingChapter({ language, ui }) {
@@ -497,20 +541,20 @@ function SortingChapter({ language, ui }) {
         <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>{copy.fence}</h3><a className="external-guide-card" href={mapHelpUrls[language]} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>{copy.guideEyebrow}</small><strong>{copy.guideOpen}</strong></span><span className="external-guide-card__action">{copy.guideAction}<Icon name="external" size={16}/></span></a></div>
       </div>
     </section>
-    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} number="01" ui={ui}/></section>
+    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><p className="content-note">{copy.statisticsDescription}</p><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} number="01" ui={ui}/></section>
   </>
 }
 
 function DriversChapter({ language, ui }) {
   const copy = deliveryContent[language].drivers
   const images = deliveryImagesByLanguage[language]
-  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><Screenshot src={images.driverAdd} alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><Screenshot src={images.driverEdit} alt={copy.editAlt} number="03" ui={ui}/></section></>
+  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.addSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverAdd} alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.editSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverEdit} alt={copy.editAlt} number="03" ui={ui}/></section></>
 }
 
 function ShipmentsChapter({ language, ui }) {
   const copy = deliveryContent[language].shipments
   const images = deliveryImagesByLanguage[language]
-  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><Screenshot src={images.returnOrders} alt={copy.returnOrdersAlt} number="01" ui={ui}/></section>
+  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><p className="content-note">{copy.returnOrdersDescription}</p><Screenshot src={images.returnOrders} alt={copy.returnOrdersAlt} number="01" ui={ui}/></section>
 }
 
 function WorkOrderGroup({ type, data, imageSources, ui }) {
@@ -524,14 +568,14 @@ function TicketsChapter({ language, ui }) {
   const data = workOrderContent[language]
   const copy = deliveryContent[language]
   const images = deliveryImagesByLanguage[language]
-  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod}</SubsectionHeading><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} number="02" ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
+  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod.title}</SubsectionHeading><div className="content-note pod-guide"><p>{data.pod.description}</p><p className="pod-guide__notice">{data.pod.notice}</p><div className="pod-guide__steps"><strong>{data.pod.stepsLabel}</strong><ol>{data.pod.steps.map(step => <li key={step}>{step}</li>)}</ol></div></div><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} number="02" ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
 }
 
 function MerchantChapter({ language, ui }) {
   const sections = merchantContent[language].sections
   return <>{sections.map((section, sectionIndex) => {
     const numberOffset = sections.slice(0, sectionIndex).reduce((total, item) => total + item.images.length, 0)
-    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${numberOffset + imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
+    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading>{section.description && <p className="content-note">{section.description}</p>}<div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${numberOffset + imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
   })}</>
 }
 
@@ -627,14 +671,25 @@ export default function App() {
   }, [activeModule, language])
 
   function changeLanguage(nextLanguage) {
+    if (nextLanguage === language) return
+
+    const trackingLine = window.innerWidth <= 900 ? 168 : 118
+    const visibleAnchors = [...document.querySelectorAll('#main-content [id]')]
+      .map((element) => ({ id: element.id, top: element.getBoundingClientRect().top }))
+      .filter((item) => item.top <= trackingLine)
+    const readingAnchor = visibleAnchors.reduce((closest, item) => !closest || item.top > closest.top ? item : closest, null)
+    const previousScrollTop = window.scrollY
+
     setLanguage(nextLanguage)
-    if (activeModule === 'delivery') setActiveId('login')
-    setActiveSectionId(null)
     setSidebarOpen(false)
-    const targetId = activeModule === 'delivery'
-      ? 'chapter-login'
-      : activeModule === 'labor' ? 'chapter-labor-management' : `module-${activeModule}`
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const nextAnchor = readingAnchor ? document.getElementById(readingAnchor.id) : null
+      if (nextAnchor) {
+        window.scrollBy({ top: nextAnchor.getBoundingClientRect().top - readingAnchor.top, behavior: 'auto' })
+      } else {
+        window.scrollTo({ top: previousScrollTop, behavior: 'auto' })
+      }
+    }))
   }
 
   function changeModule(nextModule) {
