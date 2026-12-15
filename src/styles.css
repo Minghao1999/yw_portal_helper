@@ -97,7 +97,7 @@ button { font: inherit; cursor: pointer; }
 .portal-entry__text strong { color: #2c5680; font-size: 16px; }
 .portal-entry > a { min-width: 172px; min-height: 54px; padding: 14px 24px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; color: #fff; background: var(--primary); border-radius: 12px; box-shadow: 0 9px 20px rgba(36,95,166,.24); font-size: 15px; font-weight: 800; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
 .portal-entry > a:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 13px 25px rgba(23,62,112,.28); }
-.content-note { margin: -8px 0 28px; padding: 16px 18px; color: #294f79; background: #f1f6fd; border: 1px solid #d4e2f2; border-left: 4px solid var(--primary); border-radius: 12px; font-size: 15px; font-weight: 650; line-height: 1.8; }
+.content-note { margin: -8px 0 28px; padding: 18px 20px; color: #173f6c; background: #fff; border: 1px solid #bfd3eb; border-left: 5px solid var(--primary); border-radius: 12px; box-shadow: 0 10px 26px rgba(31,76,128,.12); font-size: 16px; font-weight: 700; line-height: 1.75; }
 .screenshot-card { position: relative; width: 100%; padding: 26px 18px 18px; overflow: hidden; display: block; background: #f1f5fa; border: 1px solid var(--line); border-radius: 17px; box-shadow: 0 10px 28px rgba(33,76,126,.07); text-align: left; transition: transform .18s ease, box-shadow .18s ease; }
 .screenshot-card:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(33,76,126,.13); }
 .screenshot-card__number { position: absolute; top: 11px; left: 16px; z-index: 2; color: #78867f; font: 700 10px/1 ui-monospace, monospace; letter-spacing: .08em; }
@@ -191,7 +191,7 @@ button { font: inherit; cursor: pointer; }
   .portal-entry__icon { width: 44px; height: 44px; }
   .portal-entry__text strong { font-size: 13px; }
   .portal-entry > a { grid-column: 1 / -1; width: 100%; min-height: 56px; justify-content: center; font-size: 15px; }
-  .content-note { margin-top: -6px; padding: 14px 15px; font-size: 14px; line-height: 1.75; }
+  .content-note { margin-top: -6px; padding: 15px 16px; font-size: 15px; line-height: 1.7; }
   .status-notice { padding: 24px 20px; align-items: flex-start; flex-direction: column; gap: 12px; }
   .status-notice strong { font-size: 16px; }
   .topic-list { grid-template-columns: 1fr; }
