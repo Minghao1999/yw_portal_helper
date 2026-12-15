@@ -163,23 +163,45 @@ const deliveryContent = {
   },
 }
 
+// 派送管理的文字和图片分开配置。英文、西班牙文目前共用中文图片；
+// 后续只需在 en 或 es 中覆盖对应字段，不需要修改页面组件。
+const chineseDeliveryImages = {
+  login: '/guides/login.png',
+  forecast: '/guides/volume-forecast.png',
+  sortingStatistics: '/guides/sorting-subbox-statistics.png',
+  driverList: '/guides/driver-list.png',
+  driverAdd: '/guides/driver-add.png',
+  driverEdit: '/guides/driver-edit.png',
+  returnOrders: '/guides/return-orders.png',
+  podOrders: '/guides/pod-orders.png',
+  podAppeal: '/guides/pod-appeal.png',
+  inquiry: ['/guides/inquiry-entry.png', '/guides/inquiry-process.png', '/guides/inquiry-batch.png'],
+  complaint: ['/guides/complaint-entry.png', '/guides/complaint-process.png', '/guides/complaint-batch.png'],
+}
+
+const deliveryImagesByLanguage = {
+  zh: { ...chineseDeliveryImages },
+  en: { ...chineseDeliveryImages },
+  es: { ...chineseDeliveryImages },
+}
+
 const workOrderContent = {
   zh: {
     pod: 'POD工单',
     inquiry: {
       title: '查件工单', badge: '7 天倒计时', notice: '若未在 7 天内处理或处理未通过，将进入客诉工单罚款；若在 7 天内处理完成且通过审核，可以减免扣罚。',
       sections: [
-        { title: '查件工单入口', image: 'inquiry-entry.png' },
-        { title: '如何处理查件工单', image: 'inquiry-process.png' },
-        { title: '如何批量处理查件工单', image: 'inquiry-batch.png' },
+        { title: '查件工单入口' },
+        { title: '如何处理查件工单' },
+        { title: '如何批量处理查件工单' },
       ],
     },
     complaint: {
       title: '客诉工单', badge: '3 天倒计时', notice: '3 天内未处理或处理不通过，将直接执行罚款。',
       sections: [
-        { title: '客诉工单入口', image: 'complaint-entry.png' },
-        { title: '如何处理客诉工单', image: 'complaint-process.png' },
-        { title: '如何批量处理客诉工单', image: 'complaint-batch.png' },
+        { title: '客诉工单入口' },
+        { title: '如何处理客诉工单' },
+        { title: '如何批量处理客诉工单' },
       ],
     },
   },
@@ -188,17 +210,17 @@ const workOrderContent = {
     inquiry: {
       title: 'Inquiry Ticket', badge: '7-day deadline', notice: 'Inquiry tickets have a 7-day deadline. Unresolved tickets will become complaint tickets subject to penalties. Penalties may be waived if resolved and approved within 7 days.',
       sections: [
-        { title: 'How to Access Inquiry Tickets', image: 'inquiry-en-entry.png' },
-        { title: 'How to Process Inquiry Tickets', image: 'inquiry-en-process.png' },
-        { title: 'How to Process Inquiry Tickets in Bulk', image: 'inquiry-en-batch.png' },
+        { title: 'How to Access Inquiry Tickets' },
+        { title: 'How to Process Inquiry Tickets' },
+        { title: 'How to Process Inquiry Tickets in Bulk' },
       ],
     },
     complaint: {
       title: 'Complaint Order', badge: '3-day deadline', notice: 'Complaint orders have a 3-day deadline. Penalties will be applied directly if tickets are not resolved within 3 days or fail review.',
       sections: [
-        { title: 'How to Access Complaint Order', image: 'complaint-en-entry.png' },
-        { title: 'How to Appeal Complaint Order', image: 'complaint-en-process.png' },
-        { title: 'How to Appeal Complaint Order in Bulk', image: 'complaint-en-batch.png' },
+        { title: 'How to Access Complaint Order' },
+        { title: 'How to Appeal Complaint Order' },
+        { title: 'How to Appeal Complaint Order in Bulk' },
       ],
     },
   },
@@ -207,17 +229,17 @@ const workOrderContent = {
     inquiry: {
       title: 'Consulta de paquetes', badge: 'Plazo de 7 días', notice: 'Las consultas de paquetes tienen un plazo de 7 días. Si no se resuelven a tiempo, pasarán a ser quejas sujetas a multas. Las multas podrán eximirse si se resuelven y aprueban dentro de los 7 días.',
       sections: [
-        { title: 'Cómo acceder a los tickets de consulta de paquetes', image: 'inquiry-es-entry.png' },
-        { title: 'Cómo procesar consultas de paquetes', image: 'inquiry-es-process.png' },
-        { title: 'Cómo procesar múltiples consultas de paquetes a la vez', image: 'inquiry-es-batch.png' },
+        { title: 'Cómo acceder a los tickets de consulta de paquetes' },
+        { title: 'Cómo procesar consultas de paquetes' },
+        { title: 'Cómo procesar múltiples consultas de paquetes a la vez' },
       ],
     },
     complaint: {
       title: 'Orden de queja', badge: 'Plazo de 3 días', notice: 'Las órdenes de queja tienen un plazo de 3 días. Si no se resuelven dentro de este plazo o no son aprobadas, se aplicará una multa directamente.',
       sections: [
-        { title: 'Cómo acceder a los tickets de Orden de queja', image: 'complaint-es-entry.png' },
-        { title: 'Cómo procesar Orden de queja', image: 'complaint-es-process.png' },
-        { title: 'Cómo procesar múltiples Orden de queja a la vez', image: 'complaint-es-batch.png' },
+        { title: 'Cómo acceder a los tickets de Orden de queja' },
+        { title: 'Cómo procesar Orden de queja' },
+        { title: 'Cómo procesar múltiples Orden de queja a la vez' },
       ],
     },
   },
@@ -443,7 +465,8 @@ function SubsectionHeading({ index, children }) {
 
 function LoginChapter({ language, ui }) {
   const copy = deliveryContent[language]
-  return <section className="guide-section guide-section--first"><div className="portal-entry"><span className="portal-entry__icon"><Icon name="external" size={21}/></span><span className="portal-entry__text"><small>{copy.portal}</small><strong>supplier.yanwenexpress.com</strong></span><a href={portalUrl} target="_blank" rel="noreferrer">{copy.enterWebsite}<Icon name="external" size={15}/></a></div><Screenshot src="/guides/login.png" alt={copy.loginAlt} ui={ui}/></section>
+  const images = deliveryImagesByLanguage[language]
+  return <section className="guide-section guide-section--first"><div className="portal-entry"><span className="portal-entry__icon"><Icon name="external" size={21}/></span><span className="portal-entry__text"><small>{copy.portal}</small><strong>supplier.yanwenexpress.com</strong></span><a href={portalUrl} target="_blank" rel="noreferrer">{copy.enterWebsite}<Icon name="external" size={15}/></a></div><Screenshot src={images.login} alt={copy.loginAlt} ui={ui}/></section>
 }
 
 function QuotationChapter({ language }) {
@@ -452,11 +475,12 @@ function QuotationChapter({ language }) {
 }
 
 function ForecastChapter({ language, ui }) {
-  return <section className="guide-section guide-section--first"><Screenshot src="/guides/volume-forecast.png" alt={deliveryContent[language].forecastAlt} ui={ui}/></section>
+  return <section className="guide-section guide-section--first"><Screenshot src={deliveryImagesByLanguage[language].forecast} alt={deliveryContent[language].forecastAlt} ui={ui}/></section>
 }
 
 function SortingChapter({ language, ui }) {
   const copy = deliveryContent[language].sorting
+  const images = deliveryImagesByLanguage[language]
   return <>
     <section className="guide-section guide-section--first anchor-section" id="sorting-archive">
       <SubsectionHeading index="4.1">{copy.archive}</SubsectionHeading>
@@ -473,31 +497,34 @@ function SortingChapter({ language, ui }) {
         <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>{copy.fence}</h3><a className="external-guide-card" href={mapHelpUrls[language]} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>{copy.guideEyebrow}</small><strong>{copy.guideOpen}</strong></span><span className="external-guide-card__action">{copy.guideAction}<Icon name="external" size={16}/></span></a></div>
       </div>
     </section>
-    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><Screenshot src="/guides/sorting-subbox-statistics.png" alt={copy.statisticsAlt} number="01" ui={ui}/></section>
+    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} number="01" ui={ui}/></section>
   </>
 }
 
 function DriversChapter({ language, ui }) {
   const copy = deliveryContent[language].drivers
-  return <><section className="guide-section guide-section--first"><Screenshot src="/guides/driver-list.png" alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><Screenshot src="/guides/driver-add.png" alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><Screenshot src="/guides/driver-edit.png" alt={copy.editAlt} number="03" ui={ui}/></section></>
+  const images = deliveryImagesByLanguage[language]
+  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><Screenshot src={images.driverAdd} alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><Screenshot src={images.driverEdit} alt={copy.editAlt} number="03" ui={ui}/></section></>
 }
 
 function ShipmentsChapter({ language, ui }) {
   const copy = deliveryContent[language].shipments
-  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><Screenshot src="/guides/return-orders.png" alt={copy.returnOrdersAlt} number="01" ui={ui}/></section>
+  const images = deliveryImagesByLanguage[language]
+  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><Screenshot src={images.returnOrders} alt={copy.returnOrdersAlt} number="01" ui={ui}/></section>
 }
 
-function WorkOrderGroup({ type, data, ui }) {
+function WorkOrderGroup({ type, data, imageSources, ui }) {
   const ids = type === 'inquiry' ? ['inquiry-entry', 'inquiry-process', 'inquiry-batch'] : ['complaint-entry', 'complaint-process', 'complaint-batch']
   const parentId = type === 'inquiry' ? 'tracking-orders' : 'complaint-orders'
   const baseIndex = type === 'inquiry' ? '7.2' : '7.3'
-  return <section className="guide-section anchor-section" id={parentId}><SubsectionHeading index={baseIndex}>{data.title}</SubsectionHeading><div className={`deadline-notice ${type === 'complaint' ? 'deadline-notice--urgent' : ''}`}><strong>{data.badge}</strong><span>{data.notice}</span></div>{data.sections.map((section, index) => <div className="task-section anchor-section" id={ids[index]} key={section.image}><SubsectionHeading index={`${baseIndex}.${index + 1}`}>{section.title}</SubsectionHeading><Screenshot src={`/guides/${section.image}`} alt={section.title} number={`0${index + 1}`} ui={ui}/></div>)}</section>
+  return <section className="guide-section anchor-section" id={parentId}><SubsectionHeading index={baseIndex}>{data.title}</SubsectionHeading><div className={`deadline-notice ${type === 'complaint' ? 'deadline-notice--urgent' : ''}`}><strong>{data.badge}</strong><span>{data.notice}</span></div>{data.sections.map((section, index) => <div className="task-section anchor-section" id={ids[index]} key={section.title}><SubsectionHeading index={`${baseIndex}.${index + 1}`}>{section.title}</SubsectionHeading><Screenshot src={imageSources[index]} alt={section.title} number={`0${index + 1}`} ui={ui}/></div>)}</section>
 }
 
 function TicketsChapter({ language, ui }) {
   const data = workOrderContent[language]
   const copy = deliveryContent[language]
-  return <><section className={`guide-section guide-section--first anchor-section ${language === 'zh' ? '' : 'title-only-section'}`} id="pod-orders"><SubsectionHeading index="7.1">{data.pod}</SubsectionHeading>{language === 'zh' && <div className="screenshot-stack"><Screenshot src="/guides/pod-orders.png" alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src="/guides/pod-appeal.png" alt={copy.podAppealAlt} number="02" ui={ui}/></div>}</section><WorkOrderGroup type="inquiry" data={data.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} ui={ui}/></>
+  const images = deliveryImagesByLanguage[language]
+  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod}</SubsectionHeading><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} number="02" ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
 }
 
 function MerchantChapter({ language, ui }) {
