@@ -290,15 +290,15 @@ const workOrderContent = {
 
 const merchantContent = {
   zh: { sections: [
-    { id: 'merchant-create', index: '1.1', title: '新建用户', images: ['merchant-zh-users.png', 'merchant-zh-create.png'] },
+    { id: 'merchant-create', index: '1.1', title: '新建用户', description: '权限设置中的子管理员拥有除【财务管理】外所有权限，具体详情请看下方图片。', images: ['merchant-zh-users.png', 'merchant-zh-create.png'] },
     { id: 'merchant-edit', index: '1.2', title: '编辑或删除用户', images: ['merchant-zh-edit.png'] },
   ] },
   en: { sections: [
-    { id: 'merchant-create', index: '1.1', title: 'Create User', images: ['merchant-en-users.png', 'merchant-en-create.png'] },
+    { id: 'merchant-create', index: '1.1', title: 'Create User', description: 'In permission settings, a sub-administrator has all permissions except 【Financial Management】. See the images below for details.', images: ['merchant-en-users.png', 'merchant-en-create.png'] },
     { id: 'merchant-edit', index: '1.2', title: 'Edit or Delete User', images: ['merchant-en-edit.png'] },
   ] },
   es: { sections: [
-    { id: 'merchant-create', index: '1.1', title: 'Crear usuario', images: ['merchant-es-users.png', 'merchant-es-create.png'] },
+    { id: 'merchant-create', index: '1.1', title: 'Crear usuario', description: 'En la configuración de permisos, un subadministrador tiene todos los permisos excepto 【Gestión financiera】. Consulte las imágenes siguientes para obtener más información.', images: ['merchant-es-users.png', 'merchant-es-create.png'] },
     { id: 'merchant-edit', index: '1.2', title: 'Editar o eliminar usuario', images: ['merchant-es-edit.png'] },
   ] },
 }
@@ -575,7 +575,7 @@ function MerchantChapter({ language, ui }) {
   const sections = merchantContent[language].sections
   return <>{sections.map((section, sectionIndex) => {
     const numberOffset = sections.slice(0, sectionIndex).reduce((total, item) => total + item.images.length, 0)
-    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${numberOffset + imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
+    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading>{section.description && <p className="content-note">{section.description}</p>}<div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${numberOffset + imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
   })}</>
 }
 
