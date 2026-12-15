@@ -169,8 +169,7 @@ const deliveryContent = {
   },
 }
 
-// 派送管理的文字和图片分开配置。英文、西班牙文目前共用中文图片；
-// 后续只需在 en 或 es 中覆盖对应字段，不需要修改页面组件。
+// 派送管理的文字和图片分开配置；各语言可覆盖自己的图片资源。
 const chineseDeliveryImages = {
   login: '/guides/login.png',
   forecast: '/guides/volume-forecast.png',
@@ -187,8 +186,16 @@ const chineseDeliveryImages = {
 
 const deliveryImagesByLanguage = {
   zh: { ...chineseDeliveryImages },
-  en: { ...chineseDeliveryImages },
-  es: { ...chineseDeliveryImages },
+  en: {
+    ...chineseDeliveryImages,
+    inquiry: ['/guides/inquiry-en-entry.png', '/guides/inquiry-en-process.png', '/guides/inquiry-en-batch.png'],
+    complaint: ['/guides/complaint-en-entry.png', '/guides/complaint-en-process.png', '/guides/complaint-en-batch.png'],
+  },
+  es: {
+    ...chineseDeliveryImages,
+    inquiry: ['/guides/inquiry-es-entry.png', '/guides/inquiry-es-process.png', '/guides/inquiry-es-batch.png'],
+    complaint: ['/guides/complaint-es-entry.png', '/guides/complaint-es-process.png', '/guides/complaint-es-batch.png'],
+  },
 }
 
 const workOrderContent = {
