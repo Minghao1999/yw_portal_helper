@@ -131,7 +131,7 @@ const deliveryContent = {
       archive: '分箱档案', split: '拆分', splitPoint: '按点拆分', splitMap: '按地图拆分', route: '路线规划',
       routeDirection: '如何更改派送路线的起始结束方位', routeOrder: '重新画区块派送', routeSave: '如何保存方案',
       fence: '围栏具体操作指导', guideEyebrow: '在线操作指导', guideOpen: '打开围栏具体操作指导', guideAction: '查看指导',
-      statistics: '子分箱配送统计', statisticsAlt: '子分箱配送统计页面', videoSuffix: '操作视频',
+      statistics: '子分箱配送统计', statisticsDescription: '如果分箱被车队长拆分，可以在此处查看被拆分的“子分箱”信息。', statisticsAlt: '子分箱配送统计页面', videoSuffix: '操作视频',
     },
     drivers: { listAlt: '司机档案列表', add: '如何添加司机', addAlt: '添加司机操作步骤', edit: '如何编辑司机', editAlt: '编辑司机操作步骤' },
     shipments: { returnOrders: '待反仓运单查询', returnOrdersAlt: '待反仓运单查询页面' },
@@ -146,7 +146,7 @@ const deliveryContent = {
       archive: 'Sorting Profiles', split: 'Split', splitPoint: 'Split by Point', splitMap: 'Split on Map', route: 'Route Planning',
       routeDirection: 'How to Change the Start and End Direction of a Delivery Route', routeOrder: 'Redraw Delivery Blocks', routeSave: 'How to Save a Plan',
       fence: 'Fence Operation Guide', guideEyebrow: 'Online Guide', guideOpen: 'Open the Fence Operation Guide', guideAction: 'View Guide',
-      statistics: 'Sub-box Delivery Statistics', statisticsAlt: 'Sub-box delivery statistics page', videoSuffix: 'tutorial video',
+      statistics: 'Sub-box Delivery Statistics', statisticsDescription: 'If a sorting box is split by the fleet manager, you can view information about the resulting “sub-boxes” here.', statisticsAlt: 'Sub-box delivery statistics page', videoSuffix: 'tutorial video',
     },
     drivers: { listAlt: 'Driver profile list', add: 'How to Add a Driver', addAlt: 'Steps to add a driver', edit: 'How to Edit a Driver', editAlt: 'Steps to edit a driver' },
     shipments: { returnOrders: 'Return-to-Warehouse Waybill Search', returnOrdersAlt: 'Return-to-warehouse waybill search page' },
@@ -161,7 +161,7 @@ const deliveryContent = {
       archive: 'Perfiles de clasificación', split: 'División', splitPoint: 'Dividir por punto', splitMap: 'Dividir en el mapa', route: 'Planificación de rutas',
       routeDirection: 'Cómo cambiar la dirección inicial y final de la ruta de reparto', routeOrder: 'Redibujar zonas de reparto', routeSave: 'Cómo guardar el plan',
       fence: 'Guía de operación de cercas', guideEyebrow: 'Guía en línea', guideOpen: 'Abrir la guía de operación de cercas', guideAction: 'Ver guía',
-      statistics: 'Estadísticas de reparto por subcaja', statisticsAlt: 'Página de estadísticas de reparto por subcaja', videoSuffix: 'vídeo tutorial',
+      statistics: 'Estadísticas de reparto por subcaja', statisticsDescription: 'Si el jefe de flota divide una caja de clasificación, aquí puede consultar la información de las «subcajas» resultantes.', statisticsAlt: 'Página de estadísticas de reparto por subcaja', videoSuffix: 'vídeo tutorial',
     },
     drivers: { listAlt: 'Lista de perfiles de conductores', add: 'Cómo añadir un conductor', addAlt: 'Pasos para añadir un conductor', edit: 'Cómo editar un conductor', editAlt: 'Pasos para editar un conductor' },
     shipments: { returnOrders: 'Consulta de envíos para devolución al almacén', returnOrdersAlt: 'Página de consulta de envíos para devolución al almacén' },
@@ -504,7 +504,7 @@ function SortingChapter({ language, ui }) {
         <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>{copy.fence}</h3><a className="external-guide-card" href={mapHelpUrls[language]} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>{copy.guideEyebrow}</small><strong>{copy.guideOpen}</strong></span><span className="external-guide-card__action">{copy.guideAction}<Icon name="external" size={16}/></span></a></div>
       </div>
     </section>
-    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} number="01" ui={ui}/></section>
+    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><p className="content-note">{copy.statisticsDescription}</p><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} number="01" ui={ui}/></section>
   </>
 }
 
