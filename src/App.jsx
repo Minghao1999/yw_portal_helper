@@ -659,14 +659,25 @@ export default function App() {
   }, [activeModule, language])
 
   function changeLanguage(nextLanguage) {
+    if (nextLanguage === language) return
+
+    const trackingLine = window.innerWidth <= 900 ? 168 : 118
+    const visibleAnchors = [...document.querySelectorAll('#main-content [id]')]
+      .map((element) => ({ id: element.id, top: element.getBoundingClientRect().top }))
+      .filter((item) => item.top <= trackingLine)
+    const readingAnchor = visibleAnchors.reduce((closest, item) => !closest || item.top > closest.top ? item : closest, null)
+    const previousScrollTop = window.scrollY
+
     setLanguage(nextLanguage)
-    if (activeModule === 'delivery') setActiveId('login')
-    setActiveSectionId(null)
     setSidebarOpen(false)
-    const targetId = activeModule === 'delivery'
-      ? 'chapter-login'
-      : activeModule === 'labor' ? 'chapter-labor-management' : `module-${activeModule}`
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      const nextAnchor = readingAnchor ? document.getElementById(readingAnchor.id) : null
+      if (nextAnchor) {
+        window.scrollBy({ top: nextAnchor.getBoundingClientRect().top - readingAnchor.top, behavior: 'auto' })
+      } else {
+        window.scrollTo({ top: previousScrollTop, behavior: 'auto' })
+      }
+    }))
   }
 
   function changeModule(nextModule) {
