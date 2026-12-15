@@ -133,7 +133,11 @@ const deliveryContent = {
       fence: '围栏具体操作指导', guideEyebrow: '在线操作指导', guideOpen: '打开围栏具体操作指导', guideAction: '查看指导',
       statistics: '子分箱配送统计', statisticsDescription: '如果分箱被车队长拆分，可以在此处查看被拆分的“子分箱”信息。', statisticsAlt: '子分箱配送统计页面', videoSuffix: '操作视频',
     },
-    drivers: { listAlt: '司机档案列表', add: '如何添加司机', addAlt: '添加司机操作步骤', edit: '如何编辑司机', editAlt: '编辑司机操作步骤' },
+    drivers: {
+      listAlt: '司机档案列表', add: '如何添加司机', addAlt: '添加司机操作步骤', edit: '如何编辑司机', editAlt: '编辑司机操作步骤',
+      addSteps: ['点击【添加司机】', '填写司机信息', '点击【确定】'],
+      editSteps: ['点击【编辑】', '修改司机【密码】或者【状态】', '点击【确定】'],
+    },
     shipments: { returnOrders: '待反仓运单查询', returnOrdersDescription: '可查询被管理的司机需要反仓的所有运单。', returnOrdersAlt: '待反仓运单查询页面' },
     podPageAlt: 'POD工单页面', podAppealAlt: 'POD工单申诉页面',
   },
@@ -148,7 +152,11 @@ const deliveryContent = {
       fence: 'Fence Operation Guide', guideEyebrow: 'Online Guide', guideOpen: 'Open the Fence Operation Guide', guideAction: 'View Guide',
       statistics: 'Sub-box Delivery Statistics', statisticsDescription: 'If a sorting box is split by the fleet manager, you can view information about the resulting “sub-boxes” here.', statisticsAlt: 'Sub-box delivery statistics page', videoSuffix: 'tutorial video',
     },
-    drivers: { listAlt: 'Driver profile list', add: 'How to Add a Driver', addAlt: 'Steps to add a driver', edit: 'How to Edit a Driver', editAlt: 'Steps to edit a driver' },
+    drivers: {
+      listAlt: 'Driver profile list', add: 'How to Add a Driver', addAlt: 'Steps to add a driver', edit: 'How to Edit a Driver', editAlt: 'Steps to edit a driver',
+      addSteps: ['Click 【Add Driver】', 'Enter the driver information', 'Click 【Confirm】'],
+      editSteps: ['Click 【Edit】', "Update the driver's 【Password】 or 【Status】", 'Click 【Confirm】'],
+    },
     shipments: { returnOrders: 'Return-to-Warehouse Waybill Search', returnOrdersDescription: 'You can search all waybills that drivers under your management need to return to the warehouse.', returnOrdersAlt: 'Return-to-warehouse waybill search page' },
     podPageAlt: 'POD work order page', podAppealAlt: 'POD work order appeal page',
   },
@@ -163,7 +171,11 @@ const deliveryContent = {
       fence: 'Guía de operación de cercas', guideEyebrow: 'Guía en línea', guideOpen: 'Abrir la guía de operación de cercas', guideAction: 'Ver guía',
       statistics: 'Estadísticas de reparto por subcaja', statisticsDescription: 'Si el jefe de flota divide una caja de clasificación, aquí puede consultar la información de las «subcajas» resultantes.', statisticsAlt: 'Página de estadísticas de reparto por subcaja', videoSuffix: 'vídeo tutorial',
     },
-    drivers: { listAlt: 'Lista de perfiles de conductores', add: 'Cómo añadir un conductor', addAlt: 'Pasos para añadir un conductor', edit: 'Cómo editar un conductor', editAlt: 'Pasos para editar un conductor' },
+    drivers: {
+      listAlt: 'Lista de perfiles de conductores', add: 'Cómo añadir un conductor', addAlt: 'Pasos para añadir un conductor', edit: 'Cómo editar un conductor', editAlt: 'Pasos para editar un conductor',
+      addSteps: ['Haga clic en 【Añadir conductor】', 'Complete la información del conductor', 'Haga clic en 【Confirmar】'],
+      editSteps: ['Haga clic en 【Editar】', 'Modifique la 【Contraseña】 o el 【Estado】 del conductor', 'Haga clic en 【Confirmar】'],
+    },
     shipments: { returnOrders: 'Consulta de envíos para devolución al almacén', returnOrdersDescription: 'Puede consultar todos los envíos que los conductores bajo su gestión deben devolver al almacén.', returnOrdersAlt: 'Página de consulta de envíos para devolución al almacén' },
     podPageAlt: 'Página de órdenes de trabajo POD', podAppealAlt: 'Página de reclamación de órdenes POD',
   },
@@ -536,7 +548,7 @@ function SortingChapter({ language, ui }) {
 function DriversChapter({ language, ui }) {
   const copy = deliveryContent[language].drivers
   const images = deliveryImagesByLanguage[language]
-  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><Screenshot src={images.driverAdd} alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><Screenshot src={images.driverEdit} alt={copy.editAlt} number="03" ui={ui}/></section></>
+  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.addSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverAdd} alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.editSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverEdit} alt={copy.editAlt} number="03" ui={ui}/></section></>
 }
 
 function ShipmentsChapter({ language, ui }) {
