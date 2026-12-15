@@ -126,7 +126,7 @@ const deliveryContent = {
     portal: '供应商门户', enterWebsite: '进入网站', loginAlt: '供应商门户登录页面操作说明',
     loginNotice: '注意：如果是第一次登录，则必须使用【验证码登录】。第一次登录后，使用供应商提供给 YWE 的手机号或者邮箱注册用户名和密码。',
     quotationBadge: '暂停', quotationNotice: '报价管理功能暂时关闭，开启时间另行通知！', forecastAlt: '货量预测页面',
-    forecastDescription: '可查看供应商选择的车队管理网格明日的预测货量，可提前安排司机人数等。',
+    forecastDescription: '可查看供应商选择的车队管理网格下次提货的预测货量，可提前安排司机人数等。',
     sorting: {
       archive: '分箱档案', split: '拆分', splitPoint: '按点拆分', splitMap: '按地图拆分', route: '路线规划',
       routeDirection: '如何更改派送路线的起始结束方位', routeOrder: '重新画区块派送', routeSave: '如何保存方案',
@@ -141,7 +141,7 @@ const deliveryContent = {
     portal: 'Supplier Portal', enterWebsite: 'Visit Website', loginAlt: 'Supplier portal login instructions',
     loginNotice: 'Note: For your first login, you must use 【Verification Code Login】. After the first login, use the phone number or email address the supplier provided to YWE to register a username and password.',
     quotationBadge: 'Paused', quotationNotice: 'Quotation management is temporarily unavailable. The reopening time will be announced separately.', forecastAlt: 'Volume forecast page',
-    forecastDescription: "View tomorrow's forecast volume for the fleet-management grids selected by the supplier, so driver staffing and other arrangements can be planned in advance.",
+    forecastDescription: "View the forecast volume for the supplier's selected fleet-management grids at the next pickup, so driver staffing and other arrangements can be planned in advance.",
     sorting: {
       archive: 'Sorting Profiles', split: 'Split', splitPoint: 'Split by Point', splitMap: 'Split on Map', route: 'Route Planning',
       routeDirection: 'How to Change the Start and End Direction of a Delivery Route', routeOrder: 'Redraw Delivery Blocks', routeSave: 'How to Save a Plan',
@@ -156,7 +156,7 @@ const deliveryContent = {
     portal: 'Portal de proveedores', enterWebsite: 'Entrar al sitio web', loginAlt: 'Instrucciones de inicio de sesión del portal de proveedores',
     loginNotice: 'Nota: Para el primer inicio de sesión, debe utilizar 【Inicio de sesión con código de verificación】. Después del primer inicio de sesión, utilice el número de teléfono o el correo electrónico facilitado por el proveedor a YWE para registrar un nombre de usuario y una contraseña.',
     quotationBadge: 'Pausado', quotationNotice: 'La gestión de cotizaciones está temporalmente desactivada. La fecha de reapertura se anunciará por separado.', forecastAlt: 'Página de pronóstico de volumen',
-    forecastDescription: 'Permite consultar el volumen previsto para mañana en las cuadrículas de gestión de flota seleccionadas por el proveedor, a fin de planificar con antelación el número de conductores y otros recursos.',
+    forecastDescription: 'Permite consultar el volumen previsto para la próxima recogida en las cuadrículas de gestión de flota seleccionadas por el proveedor, a fin de planificar con antelación el número de conductores y otros recursos.',
     sorting: {
       archive: 'Perfiles de clasificación', split: 'División', splitPoint: 'Dividir por punto', splitMap: 'Dividir en el mapa', route: 'Planificación de rutas',
       routeDirection: 'Cómo cambiar la dirección inicial y final de la ruta de reparto', routeOrder: 'Redibujar zonas de reparto', routeSave: 'Cómo guardar el plan',
