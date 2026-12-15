@@ -475,12 +475,12 @@ function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setAc
             <span>{chapter.number}</span><strong>{chapter.title}</strong>{chapter.status && <em>{chapter.status}</em>}
           </button>
           {chapter.subitems && <div className="chapter-subitems">
-            {chapter.subitems.map((item) => <button className={`${item.nested ? 'is-nested ' : ''}${item.deep ? 'is-deep ' : ''}${item.featured ? 'is-featured ' : ''}${activeSectionId === item.id ? 'is-active' : ''}`} aria-current={activeSectionId === item.id ? 'location' : undefined} key={item.id} onClick={() => selectSection(chapter.id, item.id)}>{item.icon && <span className="chapter-subitem__icon"><Icon name={item.icon} size={16}/></span>}<span>{item.label}</span></button>)}
+            {chapter.subitems.map((item) => <button className={`${!item.nested && !item.deep ? 'is-section ' : ''}${item.nested ? 'is-nested ' : ''}${item.deep ? 'is-deep ' : ''}${item.featured ? 'is-featured ' : ''}${activeSectionId === item.id ? 'is-active' : ''}`} aria-current={activeSectionId === item.id ? 'location' : undefined} key={item.id} onClick={() => selectSection(chapter.id, item.id)}>{item.icon && <span className="chapter-subitem__icon"><Icon name={item.icon} size={16}/></span>}<span>{item.label}</span></button>)}
           </div>}
         </div>) : <div>
           <button className={`chapter-item ${!activeSectionId ? 'chapter-item--active' : ''}`} onClick={selectModule}><span>01</span><strong>{ui.modules[activeModule]}</strong></button>
           {moduleSections.length > 0 && <div className="chapter-subitems">
-            {moduleSections.map((section) => <button className={activeSectionId === section.id ? 'is-active' : ''} aria-current={activeSectionId === section.id ? 'location' : undefined} key={section.id} onClick={() => selectModuleSection(section.id)}><span>{section.index}　{section.title}</span></button>)}
+            {moduleSections.map((section) => <button className={`is-section ${activeSectionId === section.id ? 'is-active' : ''}`} aria-current={activeSectionId === section.id ? 'location' : undefined} key={section.id} onClick={() => selectModuleSection(section.id)}><span>{section.index}　{section.title}</span></button>)}
           </div>}
         </div>}
       </nav>
