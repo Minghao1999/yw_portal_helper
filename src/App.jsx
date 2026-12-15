@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 
 const portalUrl = 'https://supplier.yanwenexpress.com/'
-const mapHelpUrl = 'https://yw-helper.yanwenexpress.com/maphelp.html?lang=zh'
+const mapHelpUrls = {
+  zh: 'https://yw-helper.yanwenexpress.com/maphelp.html?lang=zh',
+  en: 'https://yw-helper.yanwenexpress.com/maphelp.html?lang=en',
+  es: 'https://yw-helper.yanwenexpress.com/maphelp.html?lang=es',
+}
 
 const languageOptions = [
   { id: 'zh', label: '中文', htmlLang: 'zh-CN' },
@@ -61,9 +65,25 @@ const chapterSets = {
     { id: 'login', number: '01', title: 'Website Login' },
     { id: 'quotation', number: '02', title: 'Quotation Management' },
     { id: 'forecast', number: '03', title: 'Forecast' },
-    { id: 'sorting', number: '04', title: 'Block Management' },
-    { id: 'drivers', number: '05', title: 'Driver Management' },
-    { id: 'shipments', number: '06', title: 'Waybill Statistics' },
+    { id: 'sorting', number: '04', title: 'Block Management', subitems: [
+      { id: 'sorting-archive', label: '4.1　Sorting Profiles' },
+      { id: 'sorting-split', label: '4.1.1　Split', nested: true, featured: true, icon: 'split' },
+      { id: 'sorting-split-point', label: 'Split by Point', deep: true },
+      { id: 'sorting-split-map', label: 'Split on Map', deep: true },
+      { id: 'sorting-route', label: '4.1.2　Route Planning', nested: true, featured: true, icon: 'route' },
+      { id: 'sorting-route-direction', label: 'Change Start/End Direction', deep: true },
+      { id: 'sorting-route-order', label: 'Redraw Delivery Blocks', deep: true },
+      { id: 'sorting-route-save', label: 'Save Plan', deep: true },
+      { id: 'sorting-route-fence', label: 'Fence Operation Guide', deep: true },
+      { id: 'sorting-statistics', label: '4.2　Sub-box Delivery Statistics' },
+    ] },
+    { id: 'drivers', number: '05', title: 'Driver Management', subitems: [
+      { id: 'driver-add', label: '5.1　How to Add a Driver' },
+      { id: 'driver-edit', label: '5.2　How to Edit a Driver' },
+    ] },
+    { id: 'shipments', number: '06', title: 'Waybill Statistics', subitems: [
+      { id: 'return-orders', label: '6.1　Return-to-Warehouse Waybill Search' },
+    ] },
     { id: 'tickets', number: '07', title: 'Work Order Management', subitems: [
       { id: 'pod-orders', label: '7.1　POD Work Order' },
       { id: 'tracking-orders', label: '7.2　Inquiry Ticket' },
@@ -74,15 +94,73 @@ const chapterSets = {
     { id: 'login', number: '01', title: 'Inicio de sesión' },
     { id: 'quotation', number: '02', title: 'Cotizaciones' },
     { id: 'forecast', number: '03', title: 'Pronóstico' },
-    { id: 'sorting', number: '04', title: 'Gestión de bloques' },
-    { id: 'drivers', number: '05', title: 'Gestión de conductores' },
-    { id: 'shipments', number: '06', title: 'Estadísticas de envíos' },
+    { id: 'sorting', number: '04', title: 'Gestión de bloques', subitems: [
+      { id: 'sorting-archive', label: '4.1　Perfiles de clasificación' },
+      { id: 'sorting-split', label: '4.1.1　División', nested: true, featured: true, icon: 'split' },
+      { id: 'sorting-split-point', label: 'Dividir por punto', deep: true },
+      { id: 'sorting-split-map', label: 'Dividir en el mapa', deep: true },
+      { id: 'sorting-route', label: '4.1.2　Planificación de rutas', nested: true, featured: true, icon: 'route' },
+      { id: 'sorting-route-direction', label: 'Cambiar dirección de inicio y fin', deep: true },
+      { id: 'sorting-route-order', label: 'Redibujar zonas de reparto', deep: true },
+      { id: 'sorting-route-save', label: 'Guardar plan', deep: true },
+      { id: 'sorting-route-fence', label: 'Guía de operación de cercas', deep: true },
+      { id: 'sorting-statistics', label: '4.2　Estadísticas de reparto por subcaja' },
+    ] },
+    { id: 'drivers', number: '05', title: 'Gestión de conductores', subitems: [
+      { id: 'driver-add', label: '5.1　Cómo añadir un conductor' },
+      { id: 'driver-edit', label: '5.2　Cómo editar un conductor' },
+    ] },
+    { id: 'shipments', number: '06', title: 'Estadísticas de envíos', subitems: [
+      { id: 'return-orders', label: '6.1　Consulta de envíos para devolución al almacén' },
+    ] },
     { id: 'tickets', number: '07', title: 'Gestión de órdenes de trabajo', subitems: [
       { id: 'pod-orders', label: '7.1　Orden de trabajo POD' },
       { id: 'tracking-orders', label: '7.2　Consulta de paquetes' },
       { id: 'complaint-orders', label: '7.3　Orden de queja' },
     ] },
   ],
+}
+
+const deliveryContent = {
+  zh: {
+    portal: '供应商门户', enterWebsite: '进入网站', loginAlt: '供应商门户登录页面操作说明',
+    quotationBadge: '暂停', quotationNotice: '报价管理功能暂时关闭，开启时间另行通知！', forecastAlt: '货量预测页面',
+    sorting: {
+      archive: '分箱档案', split: '拆分', splitPoint: '按点拆分', splitMap: '按地图拆分', route: '路线规划',
+      routeDirection: '如何更改派送路线的起始结束方位', routeOrder: '重新画区块派送', routeSave: '如何保存方案',
+      fence: '围栏具体操作指导', guideEyebrow: '在线操作指导', guideOpen: '打开围栏具体操作指导', guideAction: '查看指导',
+      statistics: '子分箱配送统计', statisticsAlt: '子分箱配送统计页面', videoSuffix: '操作视频',
+    },
+    drivers: { listAlt: '司机档案列表', add: '如何添加司机', addAlt: '添加司机操作步骤', edit: '如何编辑司机', editAlt: '编辑司机操作步骤' },
+    shipments: { returnOrders: '待反仓运单查询', returnOrdersAlt: '待反仓运单查询页面' },
+    podPageAlt: 'POD工单页面', podAppealAlt: 'POD工单申诉页面',
+  },
+  en: {
+    portal: 'Supplier Portal', enterWebsite: 'Visit Website', loginAlt: 'Supplier portal login instructions',
+    quotationBadge: 'Paused', quotationNotice: 'Quotation management is temporarily unavailable. The reopening time will be announced separately.', forecastAlt: 'Volume forecast page',
+    sorting: {
+      archive: 'Sorting Profiles', split: 'Split', splitPoint: 'Split by Point', splitMap: 'Split on Map', route: 'Route Planning',
+      routeDirection: 'How to Change the Start and End Direction of a Delivery Route', routeOrder: 'Redraw Delivery Blocks', routeSave: 'How to Save a Plan',
+      fence: 'Fence Operation Guide', guideEyebrow: 'Online Guide', guideOpen: 'Open the Fence Operation Guide', guideAction: 'View Guide',
+      statistics: 'Sub-box Delivery Statistics', statisticsAlt: 'Sub-box delivery statistics page', videoSuffix: 'tutorial video',
+    },
+    drivers: { listAlt: 'Driver profile list', add: 'How to Add a Driver', addAlt: 'Steps to add a driver', edit: 'How to Edit a Driver', editAlt: 'Steps to edit a driver' },
+    shipments: { returnOrders: 'Return-to-Warehouse Waybill Search', returnOrdersAlt: 'Return-to-warehouse waybill search page' },
+    podPageAlt: 'POD work order page', podAppealAlt: 'POD work order appeal page',
+  },
+  es: {
+    portal: 'Portal de proveedores', enterWebsite: 'Entrar al sitio web', loginAlt: 'Instrucciones de inicio de sesión del portal de proveedores',
+    quotationBadge: 'Pausado', quotationNotice: 'La gestión de cotizaciones está temporalmente desactivada. La fecha de reapertura se anunciará por separado.', forecastAlt: 'Página de pronóstico de volumen',
+    sorting: {
+      archive: 'Perfiles de clasificación', split: 'División', splitPoint: 'Dividir por punto', splitMap: 'Dividir en el mapa', route: 'Planificación de rutas',
+      routeDirection: 'Cómo cambiar la dirección inicial y final de la ruta de reparto', routeOrder: 'Redibujar zonas de reparto', routeSave: 'Cómo guardar el plan',
+      fence: 'Guía de operación de cercas', guideEyebrow: 'Guía en línea', guideOpen: 'Abrir la guía de operación de cercas', guideAction: 'Ver guía',
+      statistics: 'Estadísticas de reparto por subcaja', statisticsAlt: 'Página de estadísticas de reparto por subcaja', videoSuffix: 'vídeo tutorial',
+    },
+    drivers: { listAlt: 'Lista de perfiles de conductores', add: 'Cómo añadir un conductor', addAlt: 'Pasos para añadir un conductor', edit: 'Cómo editar un conductor', editAlt: 'Pasos para editar un conductor' },
+    shipments: { returnOrders: 'Consulta de envíos para devolución al almacén', returnOrdersAlt: 'Página de consulta de envíos para devolución al almacén' },
+    podPageAlt: 'Página de órdenes de trabajo POD', podAppealAlt: 'Página de reclamación de órdenes POD',
+  },
 }
 
 const workOrderContent = {
@@ -363,45 +441,50 @@ function SubsectionHeading({ index, children }) {
   return <div className="subsection-heading"><span>{index}</span><h2>{children}</h2></div>
 }
 
-function LoginChapter({ ui }) {
-  return <section className="guide-section guide-section--first"><div className="portal-entry"><span className="portal-entry__icon"><Icon name="external" size={21}/></span><span className="portal-entry__text"><small>供应商门户</small><strong>supplier.yanwenexpress.com</strong></span><a href={portalUrl} target="_blank" rel="noreferrer">进入网站<Icon name="external" size={15}/></a></div><Screenshot src="/guides/login.png" alt="供应商门户登录页面操作说明" ui={ui}/></section>
+function LoginChapter({ language, ui }) {
+  const copy = deliveryContent[language]
+  return <section className="guide-section guide-section--first"><div className="portal-entry"><span className="portal-entry__icon"><Icon name="external" size={21}/></span><span className="portal-entry__text"><small>{copy.portal}</small><strong>supplier.yanwenexpress.com</strong></span><a href={portalUrl} target="_blank" rel="noreferrer">{copy.enterWebsite}<Icon name="external" size={15}/></a></div><Screenshot src="/guides/login.png" alt={copy.loginAlt} ui={ui}/></section>
 }
 
-function QuotationChapter() {
-  return <section className="guide-section guide-section--first"><div className="status-notice"><span>暂停</span><strong>报价管理功能暂时关闭，开启时间另行通知！</strong></div></section>
+function QuotationChapter({ language }) {
+  const copy = deliveryContent[language]
+  return <section className="guide-section guide-section--first"><div className="status-notice"><span>{copy.quotationBadge}</span><strong>{copy.quotationNotice}</strong></div></section>
 }
 
-function ForecastChapter({ ui }) {
-  return <section className="guide-section guide-section--first"><Screenshot src="/guides/volume-forecast.png" alt="货量预测页面" ui={ui}/></section>
+function ForecastChapter({ language, ui }) {
+  return <section className="guide-section guide-section--first"><Screenshot src="/guides/volume-forecast.png" alt={deliveryContent[language].forecastAlt} ui={ui}/></section>
 }
 
-function SortingChapter({ ui }) {
+function SortingChapter({ language, ui }) {
+  const copy = deliveryContent[language].sorting
   return <>
     <section className="guide-section guide-section--first anchor-section" id="sorting-archive">
-      <SubsectionHeading index="4.1">分箱档案</SubsectionHeading>
+      <SubsectionHeading index="4.1">{copy.archive}</SubsectionHeading>
       <div id="sorting-split" className="task-section anchor-section">
-        <SubsectionHeading index="4.1.1">拆分</SubsectionHeading>
-        <div className="video-tutorial anchor-section" id="sorting-split-point"><h3>按点拆分</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="按点拆分操作视频"><source src="/guides/split-by-point.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial anchor-section" id="sorting-split-map"><h3>按地图拆分</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="按地图拆分操作视频"><source src="/guides/split-tutorial.m4v" type="video/mp4"/></video></div></div>
+        <SubsectionHeading index="4.1.1">{copy.split}</SubsectionHeading>
+        <div className="video-tutorial anchor-section" id="sorting-split-point"><h3>{copy.splitPoint}</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label={`${copy.splitPoint} ${copy.videoSuffix}`}><source src="/guides/split-by-point.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-split-map"><h3>{copy.splitMap}</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label={`${copy.splitMap} ${copy.videoSuffix}`}><source src="/guides/split-tutorial.m4v" type="video/mp4"/></video></div></div>
       </div>
       <div id="sorting-route" className="task-section anchor-section">
-        <SubsectionHeading index="4.1.2">路线规划</SubsectionHeading>
-        <div className="video-tutorial anchor-section" id="sorting-route-direction"><h3>如何更改派送路线的起始结束方位</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何更改派送路线的起始结束方位操作视频"><source src="/guides/route-planning-tutorial.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial anchor-section" id="sorting-route-order"><h3>重新画区块派送</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="重新画区块派送操作视频"><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial anchor-section" id="sorting-route-save"><h3>如何保存方案</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label="如何保存方案操作视频"><source src="/guides/route-planning-save.m4v" type="video/mp4"/></video></div></div>
-        <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>围栏具体操作指导</h3><a className="external-guide-card" href={mapHelpUrl} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>在线操作指导</small><strong>打开围栏具体操作指导</strong></span><span className="external-guide-card__action">查看指导<Icon name="external" size={16}/></span></a></div>
+        <SubsectionHeading index="4.1.2">{copy.route}</SubsectionHeading>
+        <div className="video-tutorial anchor-section" id="sorting-route-direction"><h3>{copy.routeDirection}</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label={`${copy.routeDirection} ${copy.videoSuffix}`}><source src="/guides/route-planning-tutorial.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-order"><h3>{copy.routeOrder}</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label={`${copy.routeOrder} ${copy.videoSuffix}`}><source src="/guides/route-planning-blocks.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-save"><h3>{copy.routeSave}</h3><div className="video-card"><video className="guide-video" controls preload="metadata" playsInline aria-label={`${copy.routeSave} ${copy.videoSuffix}`}><source src="/guides/route-planning-save.m4v" type="video/mp4"/></video></div></div>
+        <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>{copy.fence}</h3><a className="external-guide-card" href={mapHelpUrls[language]} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>{copy.guideEyebrow}</small><strong>{copy.guideOpen}</strong></span><span className="external-guide-card__action">{copy.guideAction}<Icon name="external" size={16}/></span></a></div>
       </div>
     </section>
-    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">子分箱配送统计</SubsectionHeading><Screenshot src="/guides/sorting-subbox-statistics.png" alt="子分箱配送统计页面" number="01" ui={ui}/></section>
+    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><Screenshot src="/guides/sorting-subbox-statistics.png" alt={copy.statisticsAlt} number="01" ui={ui}/></section>
   </>
 }
 
-function DriversChapter({ ui }) {
-  return <><section className="guide-section guide-section--first"><Screenshot src="/guides/driver-list.png" alt="司机档案列表" number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">如何添加司机</SubsectionHeading><Screenshot src="/guides/driver-add.png" alt="添加司机操作步骤" number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">如何编辑司机</SubsectionHeading><Screenshot src="/guides/driver-edit.png" alt="编辑司机操作步骤" number="03" ui={ui}/></section></>
+function DriversChapter({ language, ui }) {
+  const copy = deliveryContent[language].drivers
+  return <><section className="guide-section guide-section--first"><Screenshot src="/guides/driver-list.png" alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><Screenshot src="/guides/driver-add.png" alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><Screenshot src="/guides/driver-edit.png" alt={copy.editAlt} number="03" ui={ui}/></section></>
 }
 
-function ShipmentsChapter({ ui }) {
-  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">待反仓运单查询</SubsectionHeading><Screenshot src="/guides/return-orders.png" alt="待反仓运单查询页面" number="01" ui={ui}/></section>
+function ShipmentsChapter({ language, ui }) {
+  const copy = deliveryContent[language].shipments
+  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><Screenshot src="/guides/return-orders.png" alt={copy.returnOrdersAlt} number="01" ui={ui}/></section>
 }
 
 function WorkOrderGroup({ type, data, ui }) {
@@ -413,7 +496,8 @@ function WorkOrderGroup({ type, data, ui }) {
 
 function TicketsChapter({ language, ui }) {
   const data = workOrderContent[language]
-  return <><section className={`guide-section guide-section--first anchor-section ${language === 'zh' ? '' : 'title-only-section'}`} id="pod-orders"><SubsectionHeading index="7.1">{data.pod}</SubsectionHeading>{language === 'zh' && <div className="screenshot-stack"><Screenshot src="/guides/pod-orders.png" alt="POD工单页面" number="01" ui={ui}/><Screenshot src="/guides/pod-appeal.png" alt="POD工单申诉页面" number="02" ui={ui}/></div>}</section><WorkOrderGroup type="inquiry" data={data.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} ui={ui}/></>
+  const copy = deliveryContent[language]
+  return <><section className={`guide-section guide-section--first anchor-section ${language === 'zh' ? '' : 'title-only-section'}`} id="pod-orders"><SubsectionHeading index="7.1">{data.pod}</SubsectionHeading>{language === 'zh' && <div className="screenshot-stack"><Screenshot src="/guides/pod-orders.png" alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src="/guides/pod-appeal.png" alt={copy.podAppealAlt} number="02" ui={ui}/></div>}</section><WorkOrderGroup type="inquiry" data={data.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} ui={ui}/></>
 }
 
 function MerchantChapter({ language, ui }) {
@@ -455,13 +539,12 @@ function FinanceDeliveryChapter({ language, ui }) {
 
 function ChapterContent({ id, language, ui }) {
   if (id === 'tickets') return <TicketsChapter language={language} ui={ui}/>
-  if (language !== 'zh') return <div className="empty-section" aria-hidden="true"/>
-  if (id === 'login') return <LoginChapter ui={ui}/>
-  if (id === 'quotation') return <QuotationChapter/>
-  if (id === 'forecast') return <ForecastChapter ui={ui}/>
-  if (id === 'sorting') return <SortingChapter ui={ui}/>
-  if (id === 'drivers') return <DriversChapter ui={ui}/>
-  return <ShipmentsChapter ui={ui}/>
+  if (id === 'login') return <LoginChapter language={language} ui={ui}/>
+  if (id === 'quotation') return <QuotationChapter language={language}/>
+  if (id === 'forecast') return <ForecastChapter language={language} ui={ui}/>
+  if (id === 'sorting') return <SortingChapter language={language} ui={ui}/>
+  if (id === 'drivers') return <DriversChapter language={language} ui={ui}/>
+  return <ShipmentsChapter language={language} ui={ui}/>
 }
 
 export default function App() {
