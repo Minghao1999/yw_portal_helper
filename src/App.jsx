@@ -490,14 +490,14 @@ function Sidebar({ open, onClose, activeModule, activeId, activeSectionId, setAc
   </>
 }
 
-function PageHeading({ chapter, ui }) {
-  return <header className="page-heading"><span className="chapter-circle">{Number(chapter.number)}</span><div><small>{ui.vendor}</small><h1>{chapter.title}</h1></div></header>
+function PageHeading({ chapter }) {
+  return <header className="page-heading"><span className="chapter-circle">{Number(chapter.number)}</span><div><h1>{chapter.title}</h1></div></header>
 }
 
-function Screenshot({ src, alt, ui, number = '01' }) {
+function Screenshot({ src, alt, ui }) {
   const [open, setOpen] = useState(false)
   return <>
-    <button className="screenshot-card" onClick={() => setOpen(true)} aria-label={`${ui.viewLarge}：${alt}`}><span className="screenshot-card__number">{number}</span><img src={src} alt={alt}/><span className="screenshot-card__expand"><Icon name="expand" size={16}/>{ui.expand}</span></button>
+    <button className="screenshot-card" onClick={() => setOpen(true)} aria-label={`${ui.viewLarge}：${alt}`}><img src={src} alt={alt}/><span className="screenshot-card__expand"><Icon name="expand" size={16}/>{ui.expand}</span></button>
     {open && <div className="lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={() => setOpen(false)}><button className="lightbox__close" onClick={() => setOpen(false)} aria-label={ui.closeImage}><Icon name="close"/></button><img src={src} alt={alt} onClick={(event) => event.stopPropagation()}/></div>}
   </>
 }
@@ -541,47 +541,46 @@ function SortingChapter({ language, ui }) {
         <div className="video-tutorial anchor-section" id="sorting-route-fence"><h3>{copy.fence}</h3><a className="external-guide-card" href={mapHelpUrls[language]} target="_blank" rel="noreferrer"><span className="external-guide-card__icon"><Icon name="external" size={24}/></span><span className="external-guide-card__copy"><small>{copy.guideEyebrow}</small><strong>{copy.guideOpen}</strong></span><span className="external-guide-card__action">{copy.guideAction}<Icon name="external" size={16}/></span></a></div>
       </div>
     </section>
-    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><p className="content-note">{copy.statisticsDescription}</p><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} number="01" ui={ui}/></section>
+    <section className="guide-section anchor-section" id="sorting-statistics"><SubsectionHeading index="4.2">{copy.statistics}</SubsectionHeading><p className="content-note">{copy.statisticsDescription}</p><Screenshot src={images.sortingStatistics} alt={copy.statisticsAlt} ui={ui}/></section>
   </>
 }
 
 function DriversChapter({ language, ui }) {
   const copy = deliveryContent[language].drivers
   const images = deliveryImagesByLanguage[language]
-  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} number="01" ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.addSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverAdd} alt={copy.addAlt} number="02" ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.editSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverEdit} alt={copy.editAlt} number="03" ui={ui}/></section></>
+  return <><section className="guide-section guide-section--first"><Screenshot src={images.driverList} alt={copy.listAlt} ui={ui}/></section><section className="guide-section anchor-section" id="driver-add"><SubsectionHeading index="5.1">{copy.add}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.addSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverAdd} alt={copy.addAlt} ui={ui}/></section><section className="guide-section anchor-section" id="driver-edit"><SubsectionHeading index="5.2">{copy.edit}</SubsectionHeading><div className="content-note"><ol className="procedure-list">{copy.editSteps.map(step => <li key={step}>{step}</li>)}</ol></div><Screenshot src={images.driverEdit} alt={copy.editAlt} ui={ui}/></section></>
 }
 
 function ShipmentsChapter({ language, ui }) {
   const copy = deliveryContent[language].shipments
   const images = deliveryImagesByLanguage[language]
-  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><p className="content-note">{copy.returnOrdersDescription}</p><Screenshot src={images.returnOrders} alt={copy.returnOrdersAlt} number="01" ui={ui}/></section>
+  return <section className="guide-section guide-section--first anchor-section" id="return-orders"><SubsectionHeading index="6.1">{copy.returnOrders}</SubsectionHeading><p className="content-note">{copy.returnOrdersDescription}</p><Screenshot src={images.returnOrders} alt={copy.returnOrdersAlt} ui={ui}/></section>
 }
 
 function WorkOrderGroup({ type, data, imageSources, ui }) {
   const ids = type === 'inquiry' ? ['inquiry-entry', 'inquiry-process', 'inquiry-batch'] : ['complaint-entry', 'complaint-process', 'complaint-batch']
   const parentId = type === 'inquiry' ? 'tracking-orders' : 'complaint-orders'
   const baseIndex = type === 'inquiry' ? '7.2' : '7.3'
-  return <section className="guide-section anchor-section" id={parentId}><SubsectionHeading index={baseIndex}>{data.title}</SubsectionHeading><div className={`deadline-notice ${type === 'complaint' ? 'deadline-notice--urgent' : ''}`}><strong>{data.badge}</strong><span>{data.notice}</span></div>{data.sections.map((section, index) => <div className="task-section anchor-section" id={ids[index]} key={section.title}><SubsectionHeading index={`${baseIndex}.${index + 1}`}>{section.title}</SubsectionHeading><Screenshot src={imageSources[index]} alt={section.title} number={`0${index + 1}`} ui={ui}/></div>)}</section>
+  return <section className="guide-section anchor-section" id={parentId}><SubsectionHeading index={baseIndex}>{data.title}</SubsectionHeading><div className={`deadline-notice ${type === 'complaint' ? 'deadline-notice--urgent' : ''}`}><strong>{data.badge}</strong><span>{data.notice}</span></div>{data.sections.map((section, index) => <div className="task-section anchor-section" id={ids[index]} key={section.title}><SubsectionHeading index={`${baseIndex}.${index + 1}`}>{section.title}</SubsectionHeading><Screenshot src={imageSources[index]} alt={section.title} ui={ui}/></div>)}</section>
 }
 
 function TicketsChapter({ language, ui }) {
   const data = workOrderContent[language]
   const copy = deliveryContent[language]
   const images = deliveryImagesByLanguage[language]
-  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod.title}</SubsectionHeading><div className="content-note pod-guide"><p>{data.pod.description}</p><p className="pod-guide__notice">{data.pod.notice}</p><div className="pod-guide__steps"><strong>{data.pod.stepsLabel}</strong><ol>{data.pod.steps.map(step => <li key={step}>{step}</li>)}</ol></div></div><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} number="02" ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
+  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod.title}</SubsectionHeading><div className="content-note pod-guide"><p>{data.pod.description}</p><p className="pod-guide__notice">{data.pod.notice}</p><div className="pod-guide__steps"><strong>{data.pod.stepsLabel}</strong><ol>{data.pod.steps.map(step => <li key={step}>{step}</li>)}</ol></div></div><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
 }
 
 function MerchantChapter({ language, ui }) {
   const sections = merchantContent[language].sections
   return <>{sections.map((section, sectionIndex) => {
-    const numberOffset = sections.slice(0, sectionIndex).reduce((total, item) => total + item.images.length, 0)
-    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading>{section.description && <p className="content-note">{section.description}</p>}<div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${numberOffset + imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
+    return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading>{section.description && <p className="content-note">{section.description}</p>}<div className="screenshot-stack">{section.images.map((image) => <Screenshot src={`/guides/${image}`} alt={section.title} ui={ui} key={image}/>)}</div></section>
   })}</>
 }
 
 function LaborChapter({ language, ui }) {
   const section = laborContent[language].hours
-  return <section className="guide-section guide-section--first anchor-section" id={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image, imageIndex) => <Screenshot src={`/guides/${image}`} alt={section.title} number={`0${imageIndex + 1}`} ui={ui} key={image}/>)}</div></section>
+  return <section className="guide-section guide-section--first anchor-section" id={section.id}><SubsectionHeading index={section.index}>{section.title}</SubsectionHeading><div className="screenshot-stack">{section.images.map((image) => <Screenshot src={`/guides/${image}`} alt={section.title} ui={ui} key={image}/>)}</div></section>
 }
 
 function LaborQuotationChapter({ language }) {
@@ -591,10 +590,7 @@ function LaborQuotationChapter({ language }) {
 
 function FinanceDeliveryChapter({ language, ui }) {
   const sections = financeContent[language]
-  let imageNumber = 0
   return <>{sections.map((section, sectionIndex) => {
-    if (section.image) imageNumber += 1
-    const currentImageNumber = imageNumber
     return <section className={`guide-section anchor-section ${sectionIndex === 0 ? 'guide-section--first' : ''}`} id={section.id} key={section.id}>
       <SubsectionHeading index={section.index}>{section.title}</SubsectionHeading>
       <div className="guide-copy">
@@ -603,7 +599,7 @@ function FinanceDeliveryChapter({ language, ui }) {
         {section.steps && <ol className="guide-steps">{section.steps.map((step) => <li key={step}>{step}</li>)}</ol>}
         {section.note && <p className="guide-copy__note">{section.note}</p>}
       </div>
-      {section.image && <Screenshot src={`/guides/${section.image}`} alt={section.title} number={`0${currentImageNumber}`} ui={ui}/>}
+      {section.image && <Screenshot src={`/guides/${section.image}`} alt={section.title} ui={ui}/>}
     </section>
   })}</>
 }
