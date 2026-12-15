@@ -193,7 +193,13 @@ const deliveryImagesByLanguage = {
 
 const workOrderContent = {
   zh: {
-    pod: 'POD工单',
+    pod: {
+      title: 'POD工单',
+      description: '可对POD上传错误导致客服审核失败的运单申诉。',
+      notice: '注意：YWE不再处理妥投失败的POD错误，只需查询已妥投的运单。',
+      stepsLabel: '申诉步骤',
+      steps: ['点击【申诉】', '填写申诉信息', '点击【提交申诉】'],
+    },
     inquiry: {
       title: '查件工单', badge: '7 天倒计时', notice: '若未在 7 天内处理或处理未通过，将进入客诉工单罚款；若在 7 天内处理完成且通过审核，可以减免扣罚。',
       sections: [
@@ -212,7 +218,13 @@ const workOrderContent = {
     },
   },
   en: {
-    pod: 'POD Work Order',
+    pod: {
+      title: 'POD Work Order',
+      description: 'Appeal waybills that failed customer service review because the POD was uploaded incorrectly.',
+      notice: 'Note: YWE no longer processes POD errors for failed deliveries. Only search for waybills that have already been delivered.',
+      stepsLabel: 'Appeal steps',
+      steps: ['Click 【Appeal】', 'Enter the appeal information', 'Click 【Submit Appeal】'],
+    },
     inquiry: {
       title: 'Inquiry Ticket', badge: '7-day deadline', notice: 'Inquiry tickets have a 7-day deadline. Unresolved tickets will become complaint tickets subject to penalties. Penalties may be waived if resolved and approved within 7 days.',
       sections: [
@@ -231,7 +243,13 @@ const workOrderContent = {
     },
   },
   es: {
-    pod: 'Orden de trabajo POD',
+    pod: {
+      title: 'Orden de trabajo POD',
+      description: 'Apele los envíos que no superaron la revisión de atención al cliente debido a una carga incorrecta del POD.',
+      notice: 'Nota: YWE ya no procesa errores de POD de entregas fallidas. Consulte únicamente los envíos que ya hayan sido entregados.',
+      stepsLabel: 'Pasos para apelar',
+      steps: ['Haga clic en 【Apelar】', 'Complete la información de la apelación', 'Haga clic en 【Enviar apelación】'],
+    },
     inquiry: {
       title: 'Consulta de paquetes', badge: 'Plazo de 7 días', notice: 'Las consultas de paquetes tienen un plazo de 7 días. Si no se resuelven a tiempo, pasarán a ser quejas sujetas a multas. Las multas podrán eximirse si se resuelven y aprueban dentro de los 7 días.',
       sections: [
@@ -531,7 +549,7 @@ function TicketsChapter({ language, ui }) {
   const data = workOrderContent[language]
   const copy = deliveryContent[language]
   const images = deliveryImagesByLanguage[language]
-  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod}</SubsectionHeading><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} number="02" ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
+  return <><section className="guide-section guide-section--first anchor-section" id="pod-orders"><SubsectionHeading index="7.1">{data.pod.title}</SubsectionHeading><div className="content-note pod-guide"><p>{data.pod.description}</p><p className="pod-guide__notice">{data.pod.notice}</p><div className="pod-guide__steps"><strong>{data.pod.stepsLabel}</strong><ol>{data.pod.steps.map(step => <li key={step}>{step}</li>)}</ol></div></div><div className="screenshot-stack"><Screenshot src={images.podOrders} alt={copy.podPageAlt} number="01" ui={ui}/><Screenshot src={images.podAppeal} alt={copy.podAppealAlt} number="02" ui={ui}/></div></section><WorkOrderGroup type="inquiry" data={data.inquiry} imageSources={images.inquiry} ui={ui}/><WorkOrderGroup type="complaint" data={data.complaint} imageSources={images.complaint} ui={ui}/></>
 }
 
 function MerchantChapter({ language, ui }) {
