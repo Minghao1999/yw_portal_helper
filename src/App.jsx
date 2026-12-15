@@ -628,11 +628,11 @@ export default function App() {
 
   function changeLanguage(nextLanguage) {
     setLanguage(nextLanguage)
-    if (activeModule === 'delivery') setActiveId(nextLanguage === 'zh' ? 'login' : 'tickets')
+    if (activeModule === 'delivery') setActiveId('login')
     setActiveSectionId(null)
     setSidebarOpen(false)
-    const targetId = activeModule === 'delivery' && nextLanguage !== 'zh'
-      ? 'chapter-tickets'
+    const targetId = activeModule === 'delivery'
+      ? 'chapter-login'
       : activeModule === 'labor' ? 'chapter-labor-management' : `module-${activeModule}`
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
   }
@@ -641,7 +641,7 @@ export default function App() {
     setActiveModule(nextModule)
     if (nextModule === 'labor') setActiveId('labor-management')
     if (nextModule === 'finance') setActiveId('finance-delivery')
-    if (nextModule === 'delivery' && activeId.startsWith('labor-')) setActiveId(language === 'zh' ? 'login' : 'tickets')
+    if (nextModule === 'delivery') setActiveId('login')
     setActiveSectionId(null)
     const targetId = nextModule === 'labor' ? 'chapter-labor-management' : `module-${nextModule}`
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })))
